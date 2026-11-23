@@ -1,0 +1,32 @@
+/* arXiv Check checkmark-and-status mockup: what the copy needs on top of the
+   live tool's stylesheet (check.css). */
+
+/* The live tool's category pickers are react-select, whose styles are added by
+   script; the copy uses a plain select in their place. */
+.mockup-select { max-width: 20rem; margin-top: .5rem; }
+
+/* ── The proposal: the status beside the checkmark ─────────────────────
+   The status, then one line that says what it means for the next
+   announcement. The status colors are the live tool's. */
+.status-note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  font-size: .75rem;
+  line-height: 1.25;
+}
+.status-note .statusicon { margin-right: .125rem; }
+.status-note-meaning { color: #495057; }
+
+/* In the editor: before the checkmark, in the room the header has to spare.
+   The note gives way first, so nothing else in the header wraps. */
+.status-note-editor { flex: 0 1 12.5rem; min-width: 0; margin-right: .5rem; }
+.status-note-name { white-space: nowrap; }
+#nav-buttons > :not(.status-note) { flex-shrink: 0; }
+#nav-save-buttons .btn,
+#save-buttons-header { white-space: nowrap; }
+
+/* In a queue row: two short lines under the checkmark, which fit the column,
+   so the counts beside it stay where they are today. */
+.status-note-row { display: block; margin-top: .25rem; white-space: nowrap; }
