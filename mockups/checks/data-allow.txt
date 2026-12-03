@@ -1,0 +1,16 @@
+# Findings of check-data.py that may stay, each decided on purpose by the person committing.
+# One per line: path pattern | the value found, or * for a whole file such as an image | reason
+# Add a line only when the data is not real, or its owner has agreed to publish it.
+
+# Images in internal mockups, looked at by a person
+mockups/internal/arxiv-check/checkmark-status/check-logotype.png | * | the arXiv Check logo, no data
+mockups/internal/arxiv-check/checkmarking-saving-affordances.jpg | * | an annotated design of the checkmark buttons, no names or IDs
+mockups/internal/arxiv-check/save-current.png | * | the Save buttons only, no data
+mockups/internal/arxiv-check/save-new.png | * | the annotated Save buttons only, no data
+
+# IDs that look real and are not
+mockups/internal/admin-console/ownership-requests/index.html | 0711.9812 | no such paper: November 2007 closed far below 9812, and arxiv.org/abs/0711.9812 is not found (checked 2026-12-03)
+
+# Real data kept by its owner's choice
+* | help@arxiv.org | arXiv's public help address
+research/user-portal-screenshots/* | * | Shamsi Brinn's own account, kept with Shamsi's agreement; see research/audit-user-portal.md

@@ -13,9 +13,11 @@ Mockups are organized by context: public pages and internal tools.
 This repository is public. Before committing a mockup, check its text and its images:
 
 - **People are made up:** every name, email address and IP address. Take names from [NAMES.md](NAMES.md), which lists names already checked against arXiv and the safe values for emails, IP addresses and IDs; new names go into the list first, and `mockups/checks/check-names.py` checks them.
-- **Paper IDs cannot exist.** Use a number higher than arXiv publishes in a month, such as `2607.93842`. A public mockup that only displays a paper, such as the HTML paper page, may show a real one; a page that passes judgement on a paper (moderation, ownership, overlap) never does.
+- **Paper IDs cannot exist.** Use a number higher than arXiv publishes in a month, such as `2607.93842`, and invent the paper's title, abstract, authors and comments too. A public mockup that only displays a paper, such as the HTML paper page, may show a real one; a page that passes judgement on a paper (moderation, ownership, overlap) never does.
 - **A page that judges work never shows arXiv's rules for judging it:** no thresholds, no criteria a moderator applies, no detail of how a check finds problems. Authors who knew the rules could game them. Where such a message goes, put a placeholder, such as "Warning message will display here"; the developers know the real text.
 - **No screenshots of internal tools with real data.** The checks for personal data cannot read an image.
+
+`checks/check-data.py` checks the text for real-looking email addresses, IP addresses and IDs, and lists images for a person to look at. It runs before every commit; [checks/README.md](checks/README.md#data-check) says how to turn it on and what to do when it finds something.
 
 ## The mockups by context
 
@@ -24,7 +26,8 @@ This repository is public. Before committing a mockup, check its text and its im
 - **`abstract-phase2.html`** — the abstract page (paper landing page with title, authors, abstract, format/download actions, and citation section).
 - **`html-phase1.html`** — the HTML paper: the abstract page and the full-paper reader on one continuous surface, at Phase 1 scope. This is the current HTML-paper mockup. It replaces two earlier explorations.
 - **`optin-modal/`** — the Labs opt-in modal, layered on a saved arxiv.org page.
-- (`images/` and `lib/` are shared assets for these pages.)
+- **`submission-metadata/`** — form validation on the "Add or Edit Metadata" step of a submission; its README explains the demo.
+- (`images/` holds shared assets for these pages.)
 
 **`internal/` — staff tools**
 
@@ -39,7 +42,7 @@ Each page is static HTML (some with a sibling `styles.css`/`script.js`). Open in
 ## What this is NOT
 
 - **Not a working arXiv build.** Most navigation stays inside the demo page. Links to PDF/TeX source on the abstract page do point to live arxiv.org.
-- **Not the canonical design system.** The validated patterns (button styles, link styles, popovers, etc.) live in `https://arxiv.github.io/design-system/docs/public/`. These mockups *use* the design language being codified there but also include exploratory and in-progress treatments that may never reach production.
+- **Not the canonical design system.** The validated patterns (button styles, link styles, popovers, etc.) live in the design system, [`https://arxiv.github.io/design-system/`](https://arxiv.github.io/design-system/). These mockups *use* the design language being codified there but also include exploratory and in-progress treatments that may never reach production.
 - **Not final visuals.** Colors, sizes, typography, and interactions are still iterating. Treat anything you see as a draft.
 - **Not the complete redesign.** Search, browse, info pages, the submission flow, and other pages are not in this set.
 
@@ -50,11 +53,12 @@ Mockups iterate quickly. Patterns that stabilize get promoted to the canonical d
 | Want to see... | Look at... |
 |---|---|
 | Validated component CSS + tokens | [`https://arxiv.github.io/design-system/docs/design-system.css`](https://arxiv.github.io/design-system/docs/design-system.css) |
-| Component demo pages | [`https://arxiv.github.io/design-system/docs/public/`](https://arxiv.github.io/design-system/docs/public/) (`buttons.html`, `link-styles.html`, etc.) |
+| Component and pattern pages | [`https://arxiv.github.io/design-system/`](https://arxiv.github.io/design-system/) (`buttons.html`, `links.html`, etc.) |
 | Color palette and rules | [`https://arxiv.github.io/design-system/docs/colors.html`](https://arxiv.github.io/design-system/docs/colors.html) |
-| Typography system | [`https://arxiv.github.io/design-system/docs/typography.md`](https://arxiv.github.io/design-system/docs/typography.md) |
+| Typography system | [`https://arxiv.github.io/design-system/docs/typography.html`](https://arxiv.github.io/design-system/docs/typography.html) |
 | Non-negotiable design rules | [`https://arxiv.github.io/design-system/docs/DESIGN-POLICIES.md`](https://arxiv.github.io/design-system/docs/DESIGN-POLICIES.md) |
-| Pattern roadmap (what's promoted, what's queued) | [`https://arxiv.github.io/design-system/docs/public/README.md`](https://arxiv.github.io/design-system/docs/public/README.md) |
+| Which docs page covers which component | the routing table in the design system's [`AGENTS.md`](https://github.com/arXiv/design-system/blob/master/AGENTS.md) |
+| What is planned next | [`planning/NEXT-STEPS.md`](../planning/NEXT-STEPS.md), in this repository |
 
 ## Feedback
 

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Runs before every commit, once it is turned on in your copy of the repository:
+#     git config core.hooksPath .githooks
+# Checks what is staged for real-looking personal data: see mockups/checks/check-data.py.
+exec python3 "$(git rev-parse --show-toplevel)/mockups/checks/check-data.py" --staged
