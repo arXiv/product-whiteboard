@@ -1,0 +1,242 @@
+<!doctype html>
+<!-- Mockup: Submit's steps, on every screen width. One page; each view is a URL parameter.
+       (none)                 a new submission on Metadata, step 8 of 9
+       ?view=first            the first step: nothing done yet
+       ?view=back             gone back to Category: the later steps stay links
+       ?view=replacement      a replacement, which has 8 steps: on Upload Files
+       ?view=today            the default view as the design system draws it today: grey links, and
+                              the steps wrap on a narrow screen
+     Steps that are links are Link Blue, as in a list of links. Narrow the window: when the steps no
+     longer fit on one row, the bar becomes a pager (pager.html): Previous, "Step 8 of 9", Next.
+     Previous and Next are links only to steps the list links to.
+     steps.css and steps.js hold the proposal, written to move into the design system
+     (design-system.css and subnav.js) as they are.
+     Public page. Every person on this page is made up. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Step 8 of 9: Add metadata — Submit — arXiv</title>
+  <link rel="stylesheet" href="https://arxiv.github.io/design-system/docs/fonts.css">
+  <link rel="stylesheet" href="https://arxiv.github.io/design-system/docs/design-system.css">
+  <link rel="stylesheet" href="steps.css">
+  <script src="https://arxiv.github.io/design-system/docs/theme.js"></script>
+  <script src="https://arxiv.github.io/design-system/templates/assets/chrome/header.js" defer></script>
+</head>
+<body class="ds-page">
+  <a class="ds-skip-link" href="#main">Skip to main content</a>
+
+  <header class="ds-site-header">
+    <a href="#" class="ds-site-header-logo" aria-label="archive home">
+      <img src="https://arxiv.github.io/design-system/docs/assets/images/logos/logo_arxiv-primary.svg" alt="archive">
+    </a>
+    <a id="ds-search-toggle" class="ds-site-header-search-link" href="#">
+      <svg class="ds-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Search</span>
+    </a>
+    <button type="button" id="ds-nav-toggle" class="ds-site-header-nav-toggle" aria-label="Open menu" aria-controls="ds-site-header-nav" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="ds-site-header-nav" id="ds-site-header-nav" aria-label="Main navigation">
+      <a href="#">Submit</a>
+      <a href="#">Donate</a>
+      <span class="ds-site-header-divider" aria-hidden="true"></span>
+      <a href="#" class="ds-site-header-login">Account</a>
+    </nav>
+  </header>
+
+  <nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
+    <ol role="list">
+      <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+      <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+      <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
+      <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
+      <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, completed</span></a></li>
+      <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, completed</span></a></li>
+      <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, completed</span></a></li>
+      <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">8</span><span class="ds-step-label" data-label="Metadata">Metadata</span></a></li>
+      <li><span><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span><span class="is-sr-only">, not available yet</span></span></li>
+    </ol>
+  </nav>
+
+  <main id="main" class="ds-container">
+    <header class="ds-page-header">
+      <h1>Add metadata</h1>
+      <p>Give your paper's title, authors and abstract as they should appear on arXiv.</p>
+    </header>
+    <form class="ds-form" action="#" method="post">
+      <div class="ds-field">
+        <label class="ds-label" for="f-title">Title</label>
+        <input class="ds-input" id="f-title" type="text" required aria-required="true">
+      </div>
+      <div class="ds-field">
+        <label class="ds-label" for="f-authors">Authors</label>
+        <textarea class="ds-input" id="f-authors" rows="2" required aria-required="true" aria-describedby="f-authors-hint"></textarea>
+        <p class="ds-hint" id="f-authors-hint">Separate authors with commas, such as: Ada Moreno, Kwame Asante</p>
+      </div>
+      <div class="ds-field">
+        <label class="ds-label" for="f-abstract">Abstract</label>
+        <textarea class="ds-input" id="f-abstract" rows="6" required aria-required="true"></textarea>
+      </div>
+      <div class="ds-field">
+        <label class="ds-label" for="f-comments">Comments (optional)</label>
+        <input class="ds-input" id="f-comments" type="text" aria-describedby="f-comments-hint">
+        <p class="ds-hint" id="f-comments-hint">Such as the number of pages and figures.</p>
+      </div>
+      <div class="ds-btn-group ds-btn-group--split">
+        <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next">Continue</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="ds-site-footer">
+    <div class="ds-site-footer-grid">
+      <div class="ds-site-footer-main">
+        <div class="ds-site-footer-ack">
+          We gratefully acknowledge support from our <a href="#"><strong>major funders</strong></a>,
+          <a href="#"><strong>member institutions</strong></a>, and all contributors.
+        </div>
+        <nav class="ds-site-footer-links" aria-label="Site navigation">
+          <a href="#">About</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+          <a href="#">Help</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+          <a href="#">Contact</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+          <a href="#">Privacy</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+          <a href="#">Accessibility</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+<template data-view="first" data-slot="steps">
+<nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
+  <ol role="list">
+    <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">1</span><span class="ds-step-label" data-label="Verify User">Verify User</span></a></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">2</span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">3</span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">4</span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">5</span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">6</span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">8</span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span><span class="is-sr-only">, not available yet</span></span></li>
+  </ol>
+</nav>
+</template>
+<template data-view="first" data-slot="main">
+  <main id="main" class="ds-container">
+    <header class="ds-page-header">
+      <h1>Verify user info</h1>
+      <p>Check that your details are correct. They appear on your submission.</p>
+    </header>
+    <form class="ds-form" action="#" method="post">
+      <div class="ds-field">
+        <label class="ds-label" for="f-name">Name</label>
+        <input class="ds-input" id="f-name" type="text" value="Ada Moreno" required aria-required="true">
+      </div>
+      <div class="ds-field">
+        <label class="ds-label" for="f-email">Email address</label>
+        <input class="ds-input" id="f-email" type="email" value="amoreno@example.edu" required aria-required="true">
+      </div>
+      <div class="ds-field">
+        <label class="ds-label" for="f-aff">Affiliation</label>
+        <input class="ds-input" id="f-aff" type="text" value="University of Lindmark">
+      </div>
+      <div class="ds-btn-group ds-btn-group--split">
+        <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next">Continue</button>
+      </div>
+    </form>
+  </main>
+</template>
+<template data-view="back" data-slot="steps">
+<nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
+  <ol role="list">
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, completed</span></a></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span><span class="is-sr-only">, not available yet</span></span></li>
+  </ol>
+</nav>
+</template>
+<template data-view="back" data-slot="main">
+  <main id="main" class="ds-container">
+    <header class="ds-page-header">
+      <h1>Choose category</h1>
+      <p>Choose the primary category that best fits your paper.</p>
+    </header>
+    <form class="ds-form" action="#" method="post">
+      <div class="ds-field">
+        <label class="ds-label" for="f-cat">Primary category</label>
+        <select class="ds-input" id="f-cat" required aria-required="true">
+          <option>hep-th — High Energy Physics – Theory</option>
+          <option>math.CO — Combinatorics</option>
+          <option>physics.optics — Optics</option>
+        </select>
+      </div>
+      <div class="ds-btn-group ds-btn-group--split">
+        <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next">Continue</button>
+      </div>
+    </form>
+  </main>
+</template>
+<template data-view="replacement" data-slot="steps">
+<nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
+  <ol role="list">
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">4</span><span class="ds-step-label" data-label="Upload Files">Upload Files</span></a></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">5</span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">6</span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">8</span><span class="ds-step-label" data-label="Confirm">Confirm</span><span class="is-sr-only">, not available yet</span></span></li>
+  </ol>
+</nav>
+</template>
+<template data-view="replacement" data-slot="main">
+  <main id="main" class="ds-container">
+    <header class="ds-page-header">
+      <h1>File upload</h1>
+      <p>Upload the files for the new version of your paper.</p>
+    </header>
+    <form class="ds-form" action="#" method="post">
+      <div class="ds-field">
+        <label class="ds-label" for="f-file">Choose a file</label>
+        <input class="ds-input" id="f-file" type="file" aria-describedby="f-file-hint">
+        <p class="ds-hint" id="f-file-hint">TeX source, or a PDF.</p>
+      </div>
+      <div class="ds-btn-group ds-btn-group--split">
+        <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next">Continue</button>
+      </div>
+    </form>
+  </main>
+</template>
+
+<script>
+  /* Mockup only: swap in the view named by ?view=, and leave the proposal out of ?view=today. */
+  (function () {
+    var view = new URLSearchParams(location.search).get('view') || '';
+    ['steps', 'main'].forEach(function (slot) {
+      var t = document.querySelector('template[data-view="' + view + '"][data-slot="' + slot + '"]');
+      if (t) document.getElementById(slot).replaceWith(t.content.cloneNode(true));
+    });
+    var current = document.querySelector('#steps [aria-current="step"]');
+    var all = document.querySelectorAll('#steps li');
+    var index = Array.prototype.indexOf.call(all, current.closest('li')) + 1;
+    document.title = 'Step ' + index + ' of ' + all.length + ': ' + document.querySelector('h1').textContent + ' — Submit — arXiv';
+    if (view === 'today') { document.querySelector('link[href="steps.css"]').remove(); return; }
+    var s = document.createElement('script');
+    s.src = 'steps.js';
+    document.body.append(s);
+  })();
+</script>
+</body>
+</html>

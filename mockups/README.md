@@ -27,6 +27,7 @@ This repository is public. Before committing a mockup, check its text and its im
 - **`html-phase1.html`** — the HTML paper: the abstract page and the full-paper reader on one continuous surface, at Phase 1 scope. This is the current HTML-paper mockup. It replaces two earlier explorations.
 - **`optin-modal/`** — the Labs opt-in modal, layered on a saved arxiv.org page.
 - **`submission-metadata/`** — form validation on the "Add or Edit Metadata" step of a submission; its README explains the demo.
+- **`submission-steps/`** — the submission steps: steps that are links are Link Blue, as in a list of links, and on a narrow screen, when the steps no longer fit on one row, the bar becomes a pager (the design system's pager.html): Previous, "Step 8 of 9", Next, where Previous and Next lead only to steps the submitter may open. One page; each view is a URL parameter: none (a new submission on Metadata), `?view=first`, `?view=back`, `?view=replacement`, `?view=today` (the steps as the design system draws them today: grey links, wrapping on a narrow screen). `steps.css` and `steps.js` hold the proposal, written to move into the design system as they are.
 - (`images/` holds shared assets for these pages.)
 
 **`internal/` — staff tools**
