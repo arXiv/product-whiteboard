@@ -24,6 +24,7 @@ This repository is public. Before committing a mockup, check its text and its im
 **`public/` — arxiv.org pages**
 
 - **`abstract-phase2.html`** — the abstract page (paper landing page with title, authors, abstract, format/download actions, and citation section).
+- **`holiday-announcement-band/`** — a holiday announcement band and the year-end message it links to: the band above the header takes Archival Blue, and its glyph is the 35th anniversary mark in gold, drawn for the band's 18px; the page is a short thank-you that opens with "arXiv at 35" artwork (the Open Blue wordmark with the light stroke of its chi in gold, and the anniversary 35). `holiday-band.css` holds the proposed register, written to move into the design system as it is. The band's sentence and the message are placeholders. Going live needs a change to the design system: a third band color, and a field for the register and the glyph in the announcements file.
 - **`html-phase1.html`** — the HTML paper: the abstract page and the full-paper reader on one continuous surface, at Phase 1 scope. This is the current HTML-paper mockup. It replaces two earlier explorations.
 - **`optin-modal/`** — the Labs opt-in modal, layered on a saved arxiv.org page.
 - **`submission-metadata/`** — form validation on the "Add or Edit Metadata" step of a submission; its README explains the demo.

@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- Mockup: a holiday announcement band, and the year-end message it links to. The band above
+     the header takes Archival Blue, and its glyph is the 35th anniversary mark in gold, drawn for
+     the band's 18px. The page under it is the message, opening with the "arXiv at 35" artwork: the Open Blue
+     wordmark with the light stroke of its chi in gold, and the anniversary 35.
+     holiday-band.css holds the proposed register, written to move into the design system
+     (design-system.css) as it is. The band's sentence and the message are placeholders for the
+     communications team to rewrite.
+     Going live needs a change to the design system: it lists two band colors besides Open Blue,
+     and the announcements file has no field for a register or a glyph.
+     Public page. No people and no papers appear on it. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thank you for 35 years of open science — arXiv</title>
+  <link rel="stylesheet" href="https://arxiv.github.io/design-system/docs/fonts.css">
+  <link rel="stylesheet" href="https://arxiv.github.io/design-system/docs/design-system.css">
+  <link rel="stylesheet" href="holiday-band.css">
+  <script src="https://arxiv.github.io/design-system/docs/theme.js"></script>
+  <script src="https://arxiv.github.io/design-system/templates/assets/chrome/header.js" defer></script>
+  <script src="holiday-band.js" defer></script>
+</head>
+<body class="ds-page">
+  <a class="ds-skip-link" href="#main">Skip to main content</a>
+
+  <div class="ds-announcement ds-announcement--holiday" id="ds-announcement" role="region" aria-label="Announcement">
+    <span class="ds-announcement-text"><img class="ds-announcement-glyph" src="icon-arxiv-35-holiday-glyph.svg" alt="">Happy holidays from <span aria-hidden="true">arXiv</span><span class="is-sr-only">archive</span>, and thank you for 35 years of open science.</span>
+    <span class="ds-announcement-links"><a class="ds-announcement-link" href="#main">Year-end message</a></span>
+    <button type="button" class="ds-close" hidden>
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6 6 18"/>
+        <path d="m6 6 12 12"/>
+      </svg>
+      <span class="is-sr-only">Dismiss announcement</span>
+    </button>
+  </div>
+
+  <header class="ds-site-header">
+    <a href="#" class="ds-site-header-logo" aria-label="archive home">
+      <img src="https://arxiv.github.io/design-system/docs/assets/images/logos/logo_arxiv-primary.svg" alt="archive">
+    </a>
+    <a id="ds-search-toggle" class="ds-site-header-search-link" href="#">
+      <svg class="ds-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Search</span>
+    </a>
+    <button type="button" id="ds-nav-toggle" class="ds-site-header-nav-toggle" aria-label="Open menu" aria-controls="ds-site-header-nav" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="ds-site-header-nav" id="ds-site-header-nav" aria-label="Main navigation">
+      <a href="#">Submit</a>
+      <a href="#">Donate</a>
+      <span class="ds-site-header-divider" aria-hidden="true"></span>
+      <a href="#" class="ds-site-header-login">Log in</a>
+    </nav>
+  </header>
+
+  <main id="main" class="ds-container">
+    <section class="holiday-message">
+      <img class="holiday-message-art" src="arxiv-at-35-holiday-gold-chi.svg" width="1200" height="460" alt="archive at 35, in gold and ivory among sparkles on deep blue.">
+      <h1>Thank you for 35 years of open science</h1>
+      <p>This year <span aria-hidden="true">arXiv</span><span class="is-sr-only">archive</span> turned 35. What began in 1991 as a small server for sharing physics preprints is now a place where researchers everywhere read and share new science, free for all.</p>
+      <p>That happened because of you: the authors who share their work, the moderators and volunteers who give their time, the members and donors who keep <span aria-hidden="true">arXiv</span><span class="is-sr-only">archive</span> free, and the readers who come here every day curious about what is new.</p>
+      <p>As the year ends, all of us at <span aria-hidden="true">arXiv</span><span class="is-sr-only">archive</span> want to say thank you. We wish you rest, good company and a bright new year, and we look forward to the science you will share in it.</p>
+      <p>The <span aria-hidden="true">arXiv</span><span class="is-sr-only">archive</span> team</p>
+    </section>
+  </main>
+
+  <footer class="ds-site-footer">
+    <div class="ds-site-footer-grid">
+      <div class="ds-site-footer-main">
+        <div class="ds-site-footer-ack">
+          We gratefully acknowledge support from our <a href="#"><strong>major funders</strong></a>,
+          <a href="#"><strong>member institutions</strong></a>, and all contributors.
+        </div>
+        <nav class="ds-site-footer-links" aria-label="Site navigation">
+          <a href="#">About</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+          <a href="#">Help</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+          <a href="#">Contact</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+          <a href="#">Privacy</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+          <a href="#">Accessibility</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

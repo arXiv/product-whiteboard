@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- arXiv 35, holiday glyph cut: drawn for the announcement band's 18px glyph, on a dark ground.
+     The numerals are the anniversary mark's own outlines; the glow and the two stars are sized to survive at 18px. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 316 316">
+<defs>
+<linearGradient id="three" x1="475.54" y1="291.47" x2="475.54" y2="557.74" gradientUnits="userSpaceOnUse">
+<stop offset=".1" stop-color="#fbe08a"/><stop offset=".4" stop-color="#f5cf66"/><stop offset=".75" stop-color="#e8b745"/><stop offset="1" stop-color="#d9a233"/></linearGradient>
+<linearGradient id="five" x1="522.74" y1="440.45" x2="608.11" y2="292.59" gradientUnits="userSpaceOnUse">
+<stop offset=".21" stop-color="#f3e9d0"/><stop offset=".6" stop-color="#f8f1df"/><stop offset="1" stop-color="#fffdf7"/></linearGradient>
+<filter id="glow" filterUnits="userSpaceOnUse" x="338.3" y="266.6" width="316" height="316" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="11" result="b"/><feFlood flood-color="#ffc94d" flood-opacity=".85"/>
+<feComposite in2="b" operator="in" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g transform="translate(-338.3 -266.6)">
+<path fill="#ffe08a" d="M606,482.3Q613.6,517.26 644,526Q613.6,534.74 606,569.7Q598.4,534.74 568,526Q598.4,517.26 606,482.3Z"/>
+<g filter="url(#glow)">
+<path fill="url(#three)" d="M579.81,426.82s0-.05-.01-.07c-.99-12.27-4.39-24.27-10.51-35.38-16.4-29.78-50.54-31.06-76.91-19.83-7.68,3.26-15.79,8.29-22.14,13.75l-.99-2.33c23.11-24.43,26.23-42.76,21.32-59.48-10.07-34.21-49.61-40.91-70.92-20.54-11.51,11-17.26,33.66-19.39,53.07l9.79,10.26c3.1-15.18,5.7-33.04,20.1-40.73,15.4-8.23,34.77,5.68,31.57,28.13-2.36,16.52-11.58,31.4-34.28,58.91l10.41,10.55c7.49-5.55,15.43-11.03,23.52-15.14,19.79-10.04,53.1-8.75,68.92,14.8,7.98,13.08,14.72,48.81.62,73.44-2.27,3.97-7.61,13.33-13.55,17.81-25.86,25.55-67.88,31.97-93.27,6.94.13-.09.21-.17.39-.47.51-18.56-18.03-39.95-39.06-31-13.02,5.54-18.16,20.74-12.95,33.5,9.07,22.21,32.87,30.35,50.34,32.95,44.01,6.54,78.74-5.29,110.3-29.09S584.99,466.65,579.81,426.82Z"/>
+<path fill="#f3e9d0" d="M526.94,493.39c-1.31-21.16-12.14-33.91-26.59-33.91-11.81,0-20.68,9.02-20.68,20.53,0,19.03,15.36,29.51,39.97,32.05,5-4.85,9.3-12.38,11.27-15.83.17-.3.33-.62.49-.92C529.94,494.72,528.59,494.06,526.94,493.39Z"/>
+<path fill="#f3e9d0" d="M552.8,373.3c6.44,4.19,12.1,10.1,16.49,18.07,6.12,11.11,9.52,23.11,10.51,35.38,0,.02,0,.05,0,.07,4.1,31.4-7.69,60.69-28.32,83.34,33.69-8.53,66.72-37.81,66.72-72.77C618.2,411.34,598.71,388.41,552.8,373.3Z"/>
+<path fill="url(#five)" d="M614.47,418.65c-9.43-22.63-40.99-48.29-91.2-53.93l6.92-28.96h90.63l.99-35.27h-99.13l-26.29,102.17c24.51,3.47,41.2,8.93,53.37,15.99,12.17,7.05,31.75,26.25,27.05,47.23C577.42,496.65,614.47,418.65,614.47,418.65Z"/>
+</g>
+<path fill="#ffffff" d="M390,270.9Q396.8,302.18 424,310Q396.8,317.82 390,349.1Q383.2,317.82 356,310Q383.2,302.18 390,270.9Z"/>
+</g>
+</svg>

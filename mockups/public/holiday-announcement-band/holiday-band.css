@@ -1,0 +1,24 @@
+/* Holiday register — proposed for the announcement band's registers in the design system's
+   design-system.css (messages.html, "Color variations"), beside --maintenance and --event.
+   The band takes Archival Blue in both themes, the way the event band holds its yellow.
+   Text and link are Warm Tint, 5.94:1 on Archival Blue. The link cannot take a link blue here:
+   Open Blue is 4.40:1 and the dark-mode Link Blue is 3.06:1, both under 4.5:1. It keeps its
+   underline and weight, so it does not rest on color.
+   The focus ring is the one the dark bars use, 3.06:1 on Archival Blue. */
+.ds-announcement--holiday {
+  --ds-announcement-bg:   var(--ds-archival-blue);
+  --ds-announcement-fg:   var(--ds-grey-10);
+  --ds-announcement-link: var(--ds-grey-10);
+  --ds-focus-ring:        var(--ds-focus-ring-on-dark);
+}
+
+/* MOCKUP ONLY. The year-end message opens with the "arXiv at 35" artwork, as wide as the text
+   under it, with the card's 8px radius. The design system has no pattern for a page's opening
+   image, so this is the page's own. */
+.holiday-message-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-block-end: var(--ds-space-8);
+}
