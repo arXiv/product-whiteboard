@@ -1,9 +1,13 @@
 /* Steps — proposed for the STEPS block of the design system's design-system.css
    (navigation.html, "Steps"): steps that are links look like links, and a narrow screen.
    On a narrow screen steps.js builds a pager from the steps and sets .is-steps-compact on the bar
-   when the steps no longer fit on one row: the list hides and the pager shows, in the pager's
-   own layout. Without the script the steps wrap, as today. */
-.ds-subnav--steps > .ds-pagination { display: none; flex: 1; }
+   when the steps no longer fit on one row: the list hides and the pager shows, on one row at
+   every width: the position on the left, Previous and Next on the right. Without the script the
+   steps wrap, as today.
+   The bar spans the screen, and the pager's one row fits on it down to a 320px phone, so it keeps
+   that row at every width: the pager's narrow layout, for a pager in a narrow box, does not apply
+   here (container-type: normal). */
+.ds-subnav--steps > .ds-pagination { display: none; flex: 1; container-type: normal; }
 .ds-subnav--steps.is-steps-compact > ol { display: none; }
 .ds-subnav--steps.is-steps-compact > .ds-pagination { display: flex; }
 /* Where the reader is, in the text color: "Step 8" of 9. Written for the pager's position in

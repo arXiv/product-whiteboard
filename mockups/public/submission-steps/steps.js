@@ -1,10 +1,10 @@
 /* Steps on a narrow screen — proposed for the design system's subnav.js (navigation.html, "Steps").
  *
  * A steps bar keeps every step on one row while they fit. When they do not, it sets
- * .is-steps-compact on the bar, which hides the list and shows a pager built from it, in the
- * pager's own layout (pager.html): Previous, the position ("Step 8 of 9"), Next. It goes compact
- * by fit, as the header and the View menu fold, not at a screen width. Without the script the
- * steps wrap onto more lines.
+ * .is-steps-compact on the bar, which hides the list and shows a pager built from it
+ * (pager.html), on one row at every width: the position ("Step 8 of 9") on the left, Previous and
+ * Next on the right. It goes compact by fit, as the header and the View menu fold, not at a
+ * screen width. Without the script the steps wrap onto more lines.
  *
  * Previous and Next follow the list: each is a link only when the step it leads to is a link
  * there, so a reader can go back to a complete step and never ahead to one not available yet.
