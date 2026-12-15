@@ -1,0 +1,55 @@
+/* Submit's actions — what the mockup needs that the design system does not provide yet.
+
+   PROPOSED for design-system.css. The reason under a split action row sits under the button it
+   explains, at the end of the row, as it already does under an .ds-btn-group--end row. */
+.ds-btn-group--split + .ds-hint { text-align: end; }
+
+/* MOCKUP ONLY. The view switcher. */
+.mock-bar {
+  display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center;
+  padding: 8px 16px;
+  background: var(--ds-canvas);
+  border-bottom: 1px solid var(--ds-border);
+  font-family: var(--ds-font-mono); font-size: 0.75rem;
+}
+.mock-bar a { padding: 3px 7px; border: 1px solid var(--ds-border); border-radius: 4px; text-decoration: none; color: var(--ds-text); }
+.mock-bar a:visited { color: var(--ds-text); }
+.mock-bar a[aria-current] { background: var(--ds-text); color: var(--ds-canvas); border-color: var(--ds-text); }
+.mock-bar span { color: var(--ds-text-muted); margin-inline-end: 4px; }
+
+/* PROPOSED for design-system.css. The sidebar's text: IBM Plex Sans Condensed at the sidebar's own
+   13px, in the muted text color, with its heading as a label (the look of .ds-panel-label). The
+   space between its paragraphs, lists and list items is half the page's: 8px and 4px. Links and
+   components inside it keep their own color. The design system does not load Condensed at weight
+   400 yet, so the face is declared here. */
+@font-face {
+  font-family: "IBM Plex Sans Condensed";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("https://arxiv.github.io/design-system/docs/fonts/IBMPlexSansCondensed-Regular.woff2") format("woff2");
+}
+.ds-sidebar { font-family: var(--ds-font-condensed); color: var(--ds-text-muted); }
+.ds-sidebar h2 { margin-bottom: var(--ds-space-tight); font-family: var(--ds-font-condensed); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ds-text-muted); }
+:where(.ds-sidebar) :where(p, ul, ol, dl) { margin-bottom: var(--ds-space-2); }
+:where(.ds-sidebar li:not(:last-child)) { margin-bottom: var(--ds-space-1); }
+
+/* MOCKUP ONLY. The file field and its button on one row, the option and its link on the
+   line under it: the arrangement of the design system's search form (forms.html, "Compact form").
+   .ds-form--compact itself cannot be used here: beside a sidebar the column is 530px wide, and
+   under 34em (544px) that class puts the button on a line of its own. */
+.mock-upload { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--ds-space-2); align-items: center; }
+.mock-upload > .ds-label, .mock-upload > .field-error { grid-column: 1 / -1; margin: 0; }
+.mock-upload > .ds-input { width: 100%; max-width: none; }
+.mock-upload > .ds-btn { align-self: stretch; }
+.mock-upload > .ds-check { margin: 0; }
+.mock-upload > a { justify-self: end; font-size: 0.875rem; }
+
+/* MOCKUP ONLY, a candidate for design-system.css. The rule above the page's actions. The design
+   system puts a form's action row 24px below the form's content and draws no rule there; a bare
+   <hr> is a section divider with 32px on each side. Here the rule takes the action row's 24px
+   above it, and the buttons sit 16px below it, so the rule reads as the top of the actions and
+   not as a line halfway between two sections. */
+.mock-actions-rule { margin-block: var(--ds-space-6) var(--ds-space-4); }
+.mock-actions-rule + .ds-btn-group { margin-block-start: 0; }
+.ds-form > .mock-actions-rule { margin-block-start: calc(var(--ds-space-6) - var(--ds-space-block)); }   /* the field above keeps its own 16px */

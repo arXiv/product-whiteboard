@@ -1,0 +1,377 @@
+<!doctype html>
+<!-- Mockup: where Submit's actions go, on every screen width, shown on the Upload Files step. One
+     page; each view is a URL parameter.
+       (none)          before upload: the file field and Upload joined on one row, as in a search
+                       form (forms.html, "Compact form"); the option under the row. Upload is a
+                       secondary button: Continue is the page's only primary one, and waits
+       ?view=uploaded  after upload: the files are listed and Continue is available
+       ?view=error     after upload, when a further upload failed: an alert below the page heading
+                       and the message under the field's row (forms.html, "Validation")
+     The page's actions, Go Back and Continue, close the main column on every step (forms.html: the
+     action bar; buttons.html: .ds-btn-group--split), so a phone shows them in reading order, after
+     the form. An action in the middle of a step, such as Upload, sits with the fields it sends.
+     Only the way forward, Continue, is a primary button. The sidebar holds help only, and
+     wraps below the form on a narrow screen. A step whose help is a sentence or two has no sidebar:
+     the sentence introduces the page.
+     actions.css holds what the design system does not provide yet.
+     Public page. Every file name on this page is made up or generic. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Step 5 of 9: Upload files — Submit — arXiv</title>
+  <link rel="stylesheet" href="https://arxiv.github.io/design-system/docs/fonts.css">
+  <link rel="stylesheet" href="https://arxiv.github.io/design-system/docs/design-system.css">
+  <link rel="stylesheet" href="actions.css">
+  <script src="https://arxiv.github.io/design-system/docs/theme.js"></script>
+  <script src="https://arxiv.github.io/design-system/templates/assets/chrome/header.js" defer></script>
+</head>
+<body class="ds-page">
+  <a class="ds-skip-link" href="#main">Skip to main content</a>
+
+  <!-- MOCKUP ONLY: the view switcher. Not part of the design. -->
+  <nav class="mock-bar" aria-label="Mockup views" id="mock-bar"><span>view:</span></nav>
+
+  <header class="ds-site-header">
+    <a href="#" class="ds-site-header-logo" aria-label="archive home">
+      <img src="https://arxiv.github.io/design-system/docs/assets/images/logos/logo_arxiv-primary.svg" alt="archive">
+    </a>
+    <a id="ds-search-toggle" class="ds-site-header-search-link" href="#">
+      <svg class="ds-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Search</span>
+    </a>
+    <button type="button" id="ds-nav-toggle" class="ds-site-header-nav-toggle" aria-label="Open menu" aria-controls="ds-site-header-nav" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="ds-site-header-nav" id="ds-site-header-nav" aria-label="Main navigation">
+      <a href="#">Submit</a>
+      <a href="#">Donate</a>
+      <span class="ds-site-header-divider" aria-hidden="true"></span>
+      <a href="#" class="ds-site-header-login">Account</a>
+    </nav>
+  </header>
+
+  <nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
+  <ol role="list">
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">5</span><span class="ds-step-label" data-label="Upload Files">Upload Files</span></a></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">6</span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">8</span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span><span class="is-sr-only">, not available yet</span></span></li>
+  </ol>
+</nav>
+
+  <main id="main" class="ds-container">
+    <header class="ds-page-header">
+      <h1>Upload files</h1>
+    </header>
+    <div>
+      <div>
+        <p>TeX and (La)TeX submissions are highly encouraged. This format is the most likely to retain readability and high-quality output in the future. TeX source uploaded to arXiv will be made publicly available. You can upload all your files at once as a single .zip or .tar.gz file, or upload individual files as needed.</p>
+        <form class="mock-upload" action="#" method="post">
+          <label class="ds-label" for="f-file">Choose a file</label>
+          <input class="ds-input" id="f-file" type="file">
+          <button class="ds-btn" type="submit" name="action" value="upload">Upload</button>
+          
+          <label class="ds-check"><input type="checkbox" name="ancillary"><span>Ancillary file</span></label>
+          <a href="#">About ancillary files</a>
+        </form>
+
+        <h2>Files in this submission</h2>
+        <p>No files have been uploaded yet.</p>
+        <form action="#" method="post">
+        <hr class="mock-actions-rule">
+      <div class="ds-btn-group ds-btn-group--split">
+        <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" aria-disabled="true" aria-describedby="continue-why">Continue</button>
+      </div>
+      <p class="ds-hint" id="continue-why">Upload your paper to continue.</p>
+        </form>
+      </div>
+      <aside class="ds-sidebar" aria-labelledby="help-h">
+        <div>
+          <h2 id="help-h">Avoid common causes of delay</h2>
+          <p>Make sure included files match the filenames exactly (it is case sensitive), and verify your references, citations and captions.</p>
+        </div>
+        <div>
+          <h3 class="ds-panel-label">Accepted formats, in order of preference</h3>
+          <ul>
+            <li><a href="#">(La)TeX or PDFLaTeX</a>, <a href="#">PDF</a>, <a href="#">HTML</a> (for proceedings index only)</li>
+            <li>PDF documents created from TeX are not typically accepted. <a href="#">Why?</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="ds-panel-label">Accepted formats for figures</h3>
+          <ul>
+            <li>(La)TeX: Postscript</li>
+            <li>PDFLaTeX: JPG, GIF, PNG, or PDF</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="ds-panel-label">Accepted file properties</h3>
+          <ul>
+            <li>Names containing a-z A-Z 0-9 . , - _</li>
+            <li>Uploads over 50.00 MiB are held for review</li>
+            <li>More information about <a href="#">submission size and exemptions to size limits</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="ds-site-footer">
+    <div class="ds-site-footer-grid">
+      <div class="ds-site-footer-main">
+        <div class="ds-site-footer-ack">
+          We gratefully acknowledge support from our <a href="#"><strong>major funders</strong></a>,
+          <a href="#"><strong>member institutions</strong></a>, and all contributors.
+        </div>
+        <nav class="ds-site-footer-links" aria-label="Site navigation">
+          <a href="#">About</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+          <a href="#">Help</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+          <a href="#">Contact</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+          <a href="#">Privacy</a> <span class="ds-site-footer-sep" aria-hidden="true">&middot;</span>
+          <a href="#">Accessibility</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+<template data-view="uploaded" data-slot="steps">
+<nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
+  <ol role="list">
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">5</span><span class="ds-step-label" data-label="Upload Files">Upload Files</span></a></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">6</span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">8</span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span><span class="is-sr-only">, not available yet</span></span></li>
+  </ol>
+</nav>
+</template>
+<template data-view="uploaded" data-slot="main">
+  <main id="main" class="ds-container">
+    <header class="ds-page-header">
+      <h1>Upload files</h1>
+    </header>
+    <div>
+      <div>
+        <div class="ds-alert ds-alert--success">
+          <svg class="ds-alert-icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+          <div class="ds-alert-content">
+            <p class="ds-alert-title">Upload successful</p>
+            <p>Unpacked 7 files. Total submission package size is 1.05 MiB. Detected TeX: your submission content is supported.</p>
+          </div>
+        </div>
+        <p>TeX and (La)TeX submissions are highly encouraged. This format is the most likely to retain readability and high-quality output in the future. TeX source uploaded to arXiv will be made publicly available. You can upload all your files at once as a single .zip or .tar.gz file, or upload individual files as needed.</p>
+        <form class="mock-upload" action="#" method="post">
+          <label class="ds-label" for="f-file">Choose a file</label>
+          <input class="ds-input" id="f-file" type="file">
+          <button class="ds-btn" type="submit" name="action" value="upload">Upload</button>
+          
+          <label class="ds-check"><input type="checkbox" name="ancillary"><span>Ancillary file</span></label>
+          <a href="#">About ancillary files</a>
+        </form>
+
+        <h2 id="files-h">Files in this submission (1.05 MiB)</h2>
+        <div class="ds-table-scroll" role="region" aria-labelledby="files-h" tabindex="0">
+          <table class="ds-table">
+            <thead><tr><th scope="col">Name</th><th scope="col">Size</th><th scope="col">Modified</th><th scope="col"><span class="is-sr-only">Delete</span></th></tr></thead>
+            <tbody>
+              <tr><td>00README.json</td><td>213.00 B</td><td>just now</td><td><button class="ds-btn ds-btn-text ds-btn-destructive ds-btn-compact" type="submit" name="delete" value="00README.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>Delete<span class="is-sr-only"> 00README.json</span></button></td></tr>
+              <tr><td>aasjournalv7.bst</td><td>37.88 KiB</td><td>just now</td><td><button class="ds-btn ds-btn-text ds-btn-destructive ds-btn-compact" type="submit" name="delete" value="aasjournalv7.bst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>Delete<span class="is-sr-only"> aasjournalv7.bst</span></button></td></tr>
+              <tr><td>aastex701.cls</td><td>374.77 KiB</td><td>just now</td><td><button class="ds-btn ds-btn-text ds-btn-destructive ds-btn-compact" type="submit" name="delete" value="aastex701.cls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>Delete<span class="is-sr-only"> aastex701.cls</span></button></td></tr>
+              <tr><td>figure_1.png</td><td>557.36 KiB</td><td>just now</td><td><button class="ds-btn ds-btn-text ds-btn-destructive ds-btn-compact" type="submit" name="delete" value="figure_1.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>Delete<span class="is-sr-only"> figure_1.png</span></button></td></tr>
+              <tr><td>main.bib</td><td>36.46 KiB</td><td>just now</td><td><button class="ds-btn ds-btn-text ds-btn-destructive ds-btn-compact" type="submit" name="delete" value="main.bib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>Delete<span class="is-sr-only"> main.bib</span></button></td></tr>
+              <tr><td>main.tex</td><td>39.38 KiB</td><td>just now</td><td><button class="ds-btn ds-btn-text ds-btn-destructive ds-btn-compact" type="submit" name="delete" value="main.tex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>Delete<span class="is-sr-only"> main.tex</span></button></td></tr>
+              <tr><td>orcid-ID.png</td><td>26.96 KiB</td><td>just now</td><td><button class="ds-btn ds-btn-text ds-btn-destructive ds-btn-compact" type="submit" name="delete" value="orcid-ID.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>Delete<span class="is-sr-only"> orcid-ID.png</span></button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ds-btn-group ds-btn-group--split">
+          <a class="ds-btn" href="#">Download package</a>
+          <button class="ds-btn ds-btn-text ds-btn-destructive" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>Remove all</button>
+        </div>
+        <form action="#" method="post">
+        <hr class="mock-actions-rule">
+      <div class="ds-btn-group ds-btn-group--split">
+        <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next">Continue</button>
+      </div>
+        </form>
+      </div>
+      <aside class="ds-sidebar" aria-labelledby="help-h">
+        <div>
+          <h2 id="help-h">Avoid common causes of delay</h2>
+          <p>Make sure included files match the filenames exactly (it is case sensitive), and verify your references, citations and captions.</p>
+        </div>
+        <div>
+          <h3 class="ds-panel-label">Accepted formats, in order of preference</h3>
+          <ul>
+            <li><a href="#">(La)TeX or PDFLaTeX</a>, <a href="#">PDF</a>, <a href="#">HTML</a> (for proceedings index only)</li>
+            <li>PDF documents created from TeX are not typically accepted. <a href="#">Why?</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="ds-panel-label">Accepted formats for figures</h3>
+          <ul>
+            <li>(La)TeX: Postscript</li>
+            <li>PDFLaTeX: JPG, GIF, PNG, or PDF</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="ds-panel-label">Accepted file properties</h3>
+          <ul>
+            <li>Names containing a-z A-Z 0-9 . , - _</li>
+            <li>Uploads over 50.00 MiB are held for review</li>
+            <li>More information about <a href="#">submission size and exemptions to size limits</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+</template>
+<template data-view="error" data-slot="steps">
+<nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
+  <ol role="list">
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">5</span><span class="ds-step-label" data-label="Upload Files">Upload Files</span></a></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">6</span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">8</span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span><span class="is-sr-only">, not available yet</span></span></li>
+  </ol>
+</nav>
+</template>
+<template data-view="error" data-slot="main">
+  <main id="main" class="ds-container">
+    <header class="ds-page-header">
+      <h1>Upload files</h1>
+    </header>
+    <div>
+      <div>
+        <div class="ds-alert ds-alert--error" tabindex="-1">
+          <svg class="ds-alert-icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 16h.01"/><path d="M12 8v4"/><path d="M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z"/></svg>
+          <div class="ds-alert-content">
+            <p class="ds-alert-title">Upload failed</p>
+            <p>figure 3.png was not uploaded. The files you uploaded before are unchanged.</p>
+          </div>
+        </div>
+        <p>TeX and (La)TeX submissions are highly encouraged. This format is the most likely to retain readability and high-quality output in the future. TeX source uploaded to arXiv will be made publicly available. You can upload all your files at once as a single .zip or .tar.gz file, or upload individual files as needed.</p>
+        <form class="mock-upload" action="#" method="post">
+          <label class="ds-label" for="f-file">Choose a file</label>
+          <input class="ds-input is-invalid" id="f-file" type="file" aria-invalid="true" aria-describedby="f-file-error">
+          <button class="ds-btn" type="submit" name="action" value="upload">Upload</button>
+          <p class="field-error" id="f-file-error"><span class="is-sr-only">Error: </span>File names can contain only a-z A-Z 0-9 . , - _ and no spaces. Rename the file and upload it again.</p>
+          <label class="ds-check"><input type="checkbox" name="ancillary"><span>Ancillary file</span></label>
+          <a href="#">About ancillary files</a>
+        </form>
+
+        <h2 id="files-h">Files in this submission (1.05 MiB)</h2>
+        <div class="ds-table-scroll" role="region" aria-labelledby="files-h" tabindex="0">
+          <table class="ds-table">
+            <thead><tr><th scope="col">Name</th><th scope="col">Size</th><th scope="col">Modified</th><th scope="col"><span class="is-sr-only">Delete</span></th></tr></thead>
+            <tbody>
+              <tr><td>00README.json</td><td>213.00 B</td><td>just now</td><td><button class="ds-btn ds-btn-text ds-btn-destructive ds-btn-compact" type="submit" name="delete" value="00README.json"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>Delete<span class="is-sr-only"> 00README.json</span></button></td></tr>
+              <tr><td>aasjournalv7.bst</td><td>37.88 KiB</td><td>just now</td><td><button class="ds-btn ds-btn-text ds-btn-destructive ds-btn-compact" type="submit" name="delete" value="aasjournalv7.bst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>Delete<span class="is-sr-only"> aasjournalv7.bst</span></button></td></tr>
+              <tr><td>aastex701.cls</td><td>374.77 KiB</td><td>just now</td><td><button class="ds-btn ds-btn-text ds-btn-destructive ds-btn-compact" type="submit" name="delete" value="aastex701.cls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>Delete<span class="is-sr-only"> aastex701.cls</span></button></td></tr>
+              <tr><td>figure_1.png</td><td>557.36 KiB</td><td>just now</td><td><button class="ds-btn ds-btn-text ds-btn-destructive ds-btn-compact" type="submit" name="delete" value="figure_1.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>Delete<span class="is-sr-only"> figure_1.png</span></button></td></tr>
+              <tr><td>main.bib</td><td>36.46 KiB</td><td>just now</td><td><button class="ds-btn ds-btn-text ds-btn-destructive ds-btn-compact" type="submit" name="delete" value="main.bib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>Delete<span class="is-sr-only"> main.bib</span></button></td></tr>
+              <tr><td>main.tex</td><td>39.38 KiB</td><td>just now</td><td><button class="ds-btn ds-btn-text ds-btn-destructive ds-btn-compact" type="submit" name="delete" value="main.tex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>Delete<span class="is-sr-only"> main.tex</span></button></td></tr>
+              <tr><td>orcid-ID.png</td><td>26.96 KiB</td><td>just now</td><td><button class="ds-btn ds-btn-text ds-btn-destructive ds-btn-compact" type="submit" name="delete" value="orcid-ID.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>Delete<span class="is-sr-only"> orcid-ID.png</span></button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ds-btn-group ds-btn-group--split">
+          <a class="ds-btn" href="#">Download package</a>
+          <button class="ds-btn ds-btn-text ds-btn-destructive" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>Remove all</button>
+        </div>
+        <form action="#" method="post">
+        <hr class="mock-actions-rule">
+      <div class="ds-btn-group ds-btn-group--split">
+        <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next">Continue</button>
+      </div>
+        </form>
+      </div>
+      <aside class="ds-sidebar" aria-labelledby="help-h">
+        <div>
+          <h2 id="help-h">Avoid common causes of delay</h2>
+          <p>Make sure included files match the filenames exactly (it is case sensitive), and verify your references, citations and captions.</p>
+        </div>
+        <div>
+          <h3 class="ds-panel-label">Accepted formats, in order of preference</h3>
+          <ul>
+            <li><a href="#">(La)TeX or PDFLaTeX</a>, <a href="#">PDF</a>, <a href="#">HTML</a> (for proceedings index only)</li>
+            <li>PDF documents created from TeX are not typically accepted. <a href="#">Why?</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="ds-panel-label">Accepted formats for figures</h3>
+          <ul>
+            <li>(La)TeX: Postscript</li>
+            <li>PDFLaTeX: JPG, GIF, PNG, or PDF</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="ds-panel-label">Accepted file properties</h3>
+          <ul>
+            <li>Names containing a-z A-Z 0-9 . , - _</li>
+            <li>Uploads over 50.00 MiB are held for review</li>
+            <li>More information about <a href="#">submission size and exemptions to size limits</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+</template>
+
+<script>
+  /* Mockup only: swap in the view named by ?view=, build the view switcher, and stop the forms. */
+  (function () {
+    var VIEWS = [["", "Before upload"], ["uploaded", "After upload"], ["error", "After upload, with an error"]];
+    var names = VIEWS.map(function (v) { return v[0]; });
+    var view = new URLSearchParams(location.search).get('view') || '';
+    if (names.indexOf(view) < 0) view = '';
+    ['steps', 'main'].forEach(function (slot) {
+      var t = document.querySelector('template[data-view="' + view + '"][data-slot="' + slot + '"]');
+      if (t) document.getElementById(slot).replaceWith(t.content.cloneNode(true));
+    });
+    var current = document.querySelector('#steps [aria-current="step"]');
+    var all = document.querySelectorAll('#steps li');
+    var index = Array.prototype.indexOf.call(all, current.closest('li')) + 1;
+    document.title = (view === 'error' ? 'Error: ' : '') + 'Step ' + index + ' of ' + all.length + ': ' + document.querySelector('h1').textContent + ' — Submit — arXiv';
+
+    var bar = document.getElementById('mock-bar');
+    VIEWS.forEach(function (v) {
+      var a = document.createElement('a');
+      a.href = v[0] ? '?view=' + v[0] : location.pathname;
+      a.textContent = v[1];
+      if (v[0] === view) a.setAttribute('aria-current', 'page');
+      bar.append(a);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+      var next = names[(names.indexOf(view) + (e.key === 'ArrowRight' ? 1 : -1) + names.length) % names.length];
+      location.href = next ? '?view=' + next : location.pathname;
+    });
+    document.addEventListener('submit', function (e) { e.preventDefault(); });
+
+    var s = document.createElement('script');
+    s.src = 'https://arxiv.github.io/design-system/docs/subnav.js';
+    document.body.append(s);
+  })();
+</script>
+</body>
+</html>
