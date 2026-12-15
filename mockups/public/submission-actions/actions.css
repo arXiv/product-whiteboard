@@ -53,3 +53,17 @@
 .mock-actions-rule { margin-block: var(--ds-space-6) var(--ds-space-4); }
 .mock-actions-rule + .ds-btn-group { margin-block-start: 0; }
 .ds-form > .mock-actions-rule { margin-block-start: calc(var(--ds-space-6) - var(--ds-space-block)); }   /* the field above keeps its own 16px */
+
+/* ── Review Files ──────────────────────────────────────────────────────────────────────────── */
+
+/* MOCKUP ONLY, a candidate for design-system.css: a short list whose items and order the reader
+   sets. One row per item: the control, then Move up, Move down and Remove as text-only icon
+   buttons, each as tall as the control. The icons have no boxes, so their 40px targets touch each
+   other and the control, and the three read as one cluster beside it. Buttons and not dragging, so the order can
+   be set with a keyboard or one finger (WCAG 2.2 SC 2.5.7). Remove is an x, as on a tag: it takes
+   the item off the list and deletes nothing. A button that cannot act stays in place, unavailable:
+   Move up on the first row, Move down on the last, and Remove while the list has one item. Rows
+   are 8px apart, and the button that adds a row is 8px under the list. */
+.mock-toplevel { display: grid; gap: var(--ds-space-2); margin: var(--ds-space-2) 0; padding: 0; list-style: none; }
+.mock-toplevel > li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; align-items: center; margin: 0; }
+.mock-toplevel > li > .ds-btn { align-self: stretch; }

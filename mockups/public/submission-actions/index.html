@@ -1,18 +1,25 @@
 <!doctype html>
-<!-- Mockup: where Submit's actions go, on every screen width, shown on the Upload Files step. One
-     page; each view is a URL parameter.
-       (none)          before upload: the file field and Upload joined on one row, as in a search
-                       form (forms.html, "Compact form"); the option under the row. Upload is a
-                       secondary button: Continue is the page's only primary one, and waits
+<!-- Mockup: where Submit's actions go, on every screen width, shown on the Upload Files and Review
+     Files steps. One page; each view is a URL parameter.
+       (none)          Upload Files, before upload: the file field and Upload joined on one row, as
+                       in a search form (forms.html, "Compact form"); the option under the row.
+                       Upload is a secondary button: Continue is the page's only primary one, and
+                       waits
        ?view=uploaded  after upload: the files are listed and Continue is available
        ?view=error     after upload, when a further upload failed: an alert below the page heading
                        and the message under the field's row (forms.html, "Validation")
+       ?view=review         Review Files, after a scan that marked unused files and reported a
+                            missing one. Each group of controls keeps its own actions inside the
+                            group: Move up, Move down and Remove at the end of each top-level
+                            file's row, and Add top-level file under the list; the count of files
+                            marked for deletion, Keep all and Download package in the bar of the
+                            card that holds the table (tables.html, "Bulk actions"). The page's
+                            actions are the only full-size buttons, below the rule
      The page's actions, Go Back and Continue, close the main column on every step (forms.html: the
      action bar; buttons.html: .ds-btn-group--split), so a phone shows them in reading order, after
      the form. An action in the middle of a step, such as Upload, sits with the fields it sends.
      Only the way forward, Continue, is a primary button. The sidebar holds help only, and
-     wraps below the form on a narrow screen. A step whose help is a sentence or two has no sidebar:
-     the sentence introduces the page.
+     wraps below the form on a narrow screen. 
      actions.css holds what the design system does not provide yet.
      Public page. Every file name on this page is made up or generic. -->
 <html lang="en">
@@ -29,7 +36,7 @@
 <body class="ds-page">
   <a class="ds-skip-link" href="#main">Skip to main content</a>
 
-  <!-- MOCKUP ONLY: the view switcher. Not part of the design. -->
+  <!-- MOCKUP ONLY: the view switcher, on a step with more than one view. Not part of the design. -->
   <nav class="mock-bar" aria-label="Mockup views" id="mock-bar"><span>view:</span></nav>
 
   <header class="ds-site-header">
@@ -335,11 +342,137 @@
     </div>
   </main>
 </template>
+<template data-view="review" data-slot="steps">
+<nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
+  <ol role="list">
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">6</span><span class="ds-step-label" data-label="Review Files">Review Files</span></a></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">8</span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span><span class="is-sr-only">, not available yet</span></span></li>
+  </ol>
+</nav>
+</template>
+<template data-view="review" data-slot="main">
+  <main id="main" class="ds-container">
+    <header class="ds-page-header">
+      <h1>Review files</h1>
+    </header>
+    <div>
+      <form action="#" method="post">
+        <div class="ds-alert ds-alert--warning">
+          <svg class="ds-alert-icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <div class="ds-alert-content">
+            <p class="ds-alert-title">1 warning</p>
+            <p>The scan detected 1 file missing from the source: figure_2.png. Upload the missing file, or if it is already present, uncheck its row below to mark it as used.</p>
+          </div>
+        </div>
+        <h2>Compiler settings</h2>
+        <div class="ds-field ds-field--full">
+          <label class="ds-label" for="f-compiler">Compiler</label>
+          <select class="ds-input" id="f-compiler" aria-describedby="f-compiler-hint"><option>pdflatex</option><option>latex</option><option>xelatex</option></select>
+          <p class="ds-hint" id="f-compiler-hint">Our automated scan tries to identify the correct compiler. You can change it here or keep the auto-selection.</p>
+        </div>
+        <div class="ds-field ds-field--full">
+          <label class="ds-label" for="f-texlive">TeX Live version</label>
+          <select class="ds-input" id="f-texlive" aria-describedby="f-texlive-hint"><option>TeX Live 2025</option><option>TeX Live 2023</option></select>
+          <p class="ds-hint" id="f-texlive-hint">arXiv currently uses TeX Live 2025 by default. You can also select TeX Live 2023 as an alternative.</p>
+        </div>
+        <fieldset class="ds-field ds-field--full" aria-describedby="f-top-hint">
+          <legend class="ds-label">Top-level TeX files</legend>
+          <p class="ds-hint" id="f-top-hint">Our automated scan pre-selects the top-level TeX files. You can change, add, remove, or reorder them; multiple files are compiled in the order listed.</p>
+          <ol class="mock-toplevel" role="list">
+            <li>
+              <label class="is-sr-only" for="f-top-1">Top-level file 1</label>
+              <select class="ds-input" id="f-top-1"><option selected>main.tex</option><option>appendix.tex</option><option>supplement.tex</option><option>old_draft.tex</option></select>
+              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="move-up" value="1" data-move="up" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg><span class="is-sr-only">Move main.tex up</span></button>
+              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="move-down" value="1" data-move="down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg><span class="is-sr-only">Move main.tex down</span></button>
+              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="remove" value="1" data-remove><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span class="is-sr-only">Remove main.tex from the top-level files</span></button>
+            </li>
+            <li>
+              <label class="is-sr-only" for="f-top-2">Top-level file 2</label>
+              <select class="ds-input" id="f-top-2"><option>main.tex</option><option selected>appendix.tex</option><option>supplement.tex</option><option>old_draft.tex</option></select>
+              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="move-up" value="2" data-move="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg><span class="is-sr-only">Move appendix.tex up</span></button>
+              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="move-down" value="2" data-move="down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg><span class="is-sr-only">Move appendix.tex down</span></button>
+              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="remove" value="2" data-remove><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span class="is-sr-only">Remove appendix.tex from the top-level files</span></button>
+            </li>
+            <li>
+              <label class="is-sr-only" for="f-top-3">Top-level file 3</label>
+              <select class="ds-input" id="f-top-3"><option>main.tex</option><option>appendix.tex</option><option selected>supplement.tex</option><option>old_draft.tex</option></select>
+              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="move-up" value="3" data-move="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg><span class="is-sr-only">Move supplement.tex up</span></button>
+              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="move-down" value="3" data-move="down" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg><span class="is-sr-only">Move supplement.tex down</span></button>
+              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="remove" value="3" data-remove><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span class="is-sr-only">Remove supplement.tex from the top-level files</span></button>
+            </li>
+          </ol>
+          <p class="is-sr-only" role="status" id="top-status"></p>
+          <button class="ds-btn ds-btn-compact" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Add top-level file</button>
+        </fieldset>
+
+        <h2 id="files-h">Files</h2>
+        <p>The automated scan tries to identify issues and unused files that can be deleted. You can make changes below or leave auto-selections in place.</p>
+        <div class="ds-card">
+          <div class="ds-card-bar ds-card-bar--selection">
+            <div class="ds-btn-group">
+              <span class="ds-bulk-count" role="status">2 marked for deletion</span>
+              <button class="ds-btn ds-btn-text ds-btn-compact" type="button">Keep all</button>
+            </div>
+            <a class="ds-btn ds-btn-compact" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download package</a>
+          </div>
+          <div class="ds-table-scroll" role="region" aria-labelledby="files-h" tabindex="0">
+            <table class="ds-table">
+              <thead><tr><th scope="col">Delete</th><th scope="col">File name</th><th scope="col">Scan notes</th></tr></thead>
+              <tbody>
+              <tr><td><input type="checkbox" name="delete" value="00README.json" id="del-1"><label for="del-1" class="is-sr-only">Delete 00README.json</label></td><td>00README.json</td><td>Build directives file</td></tr>
+              <tr><td><input type="checkbox" name="delete" value="aasjournalv7.bst" id="del-2"><label for="del-2" class="is-sr-only">Delete aasjournalv7.bst</label></td><td>aasjournalv7.bst</td><td>Used</td></tr>
+              <tr><td><input type="checkbox" name="delete" value="aastex701.cls" id="del-3"><label for="del-3" class="is-sr-only">Delete aastex701.cls</label></td><td>aastex701.cls</td><td>Used</td></tr>
+              <tr><td><input type="checkbox" name="delete" value="appendix.tex" id="del-4"><label for="del-4" class="is-sr-only">Delete appendix.tex</label></td><td>appendix.tex</td><td>Used: top-level file</td></tr>
+              <tr><td><input type="checkbox" name="delete" value="figure_1.png" id="del-5"><label for="del-5" class="is-sr-only">Delete figure_1.png</label></td><td>figure_1.png (1.65 MP)</td><td>Used</td></tr>
+              <tr><td><input type="checkbox" name="delete" value="main.bib" id="del-6"><label for="del-6" class="is-sr-only">Delete main.bib</label></td><td>main.bib</td><td>Used</td></tr>
+              <tr><td><input type="checkbox" name="delete" value="main.tex" id="del-7"><label for="del-7" class="is-sr-only">Delete main.tex</label></td><td>main.tex</td><td>Used: top-level file</td></tr>
+              <tr><td><input type="checkbox" name="delete" value="notes.txt" id="del-8" checked><label for="del-8" class="is-sr-only">Delete notes.txt</label></td><td>notes.txt</td><td>Unused</td></tr>
+              <tr><td><input type="checkbox" name="delete" value="old_draft.tex" id="del-9" checked><label for="del-9" class="is-sr-only">Delete old_draft.tex</label></td><td>old_draft.tex</td><td>Unused</td></tr>
+              <tr><td><input type="checkbox" name="delete" value="orcid-ID.png" id="del-10"><label for="del-10" class="is-sr-only">Delete orcid-ID.png</label></td><td>orcid-ID.png (0.05 MP)</td><td>Used</td></tr>
+              <tr><td><input type="checkbox" name="delete" value="supplement.tex" id="del-11"><label for="del-11" class="is-sr-only">Delete supplement.tex</label></td><td>supplement.tex</td><td>Used: top-level file</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <hr class="mock-actions-rule">
+      <div class="ds-btn-group ds-btn-group--split">
+        <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next">Continue</button>
+      </div>
+      </form>
+      <aside class="ds-sidebar" aria-labelledby="help-h">
+        <div>
+          <h2 id="help-h">Did you know you can simplify your submission?</h2>
+          <p>Upload a single .tar.gz or zip file.</p>
+        </div>
+        <div>
+          <h3 class="ds-panel-label">Accepted formats</h3>
+          <ul>
+            <li><a href="#">(La)TeX, AMS(La)TeX, PDFLaTeX</a></li>
+            <li><a href="#">PDF (not generated from TeX)</a></li>
+            <li><a href="#">HTML for conference proceeding indexes</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="ds-panel-label">Important</h3>
+          <p>If your submission is (La)TeX, then you must submit the source (plus necessary macros and figures), not derivative dvi, Postscript, or PDF (see <a href="#">Why TeX?</a>). For more information on formats and other submission details see <a href="#">Submission Help</a>. TeX source uploaded to arXiv will be made publicly available.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</template>
 
 <script>
   /* Mockup only: swap in the view named by ?view=, build the view switcher, and stop the forms. */
   (function () {
-    var VIEWS = [["", "Before upload"], ["uploaded", "After upload"], ["error", "After upload, with an error"]];
+    var VIEWS = [["", "Upload · before", 5], ["uploaded", "Upload · after", 5], ["error", "Upload · error", 5], ["review", "Review Files", 6]];
     var names = VIEWS.map(function (v) { return v[0]; });
     var view = new URLSearchParams(location.search).get('view') || '';
     if (names.indexOf(view) < 0) view = '';
@@ -350,10 +483,15 @@
     var current = document.querySelector('#steps [aria-current="step"]');
     var all = document.querySelectorAll('#steps li');
     var index = Array.prototype.indexOf.call(all, current.closest('li')) + 1;
-    document.title = (view === 'error' ? 'Error: ' : '') + 'Step ' + index + ' of ' + all.length + ': ' + document.querySelector('h1').textContent + ' — Submit — arXiv';
+    document.title = (/error$/.test(view) ? 'Error: ' : '') + 'Step ' + index + ' of ' + all.length + ': ' + document.querySelector('h1').textContent + ' — Submit — arXiv';
 
+    /* The bar lists the views of this step only, and a step with one view has no bar. */
+    var step = VIEWS[names.indexOf(view)][2];
+    VIEWS = VIEWS.filter(function (v) { return v[2] === step; });
+    names = VIEWS.map(function (v) { return v[0]; });
     var bar = document.getElementById('mock-bar');
-    VIEWS.forEach(function (v) {
+    if (VIEWS.length < 2) bar.remove();
+    else VIEWS.forEach(function (v) {
       var a = document.createElement('a');
       a.href = v[0] ? '?view=' + v[0] : location.pathname;
       a.textContent = v[1];
@@ -361,12 +499,57 @@
       bar.append(a);
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (names.length < 2 || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
       if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
       var next = names[(names.indexOf(view) + (e.key === 'ArrowRight' ? 1 : -1) + names.length) % names.length];
       location.href = next ? '?view=' + next : location.pathname;
     });
     document.addEventListener('submit', function (e) { e.preventDefault(); });
+
+    /* Mockup only: Move up, Move down and Remove in the list of top-level files. A row that moves
+       keeps focus on the button that was pressed; after a row is removed, focus goes to Remove on
+       the row that took its place. A status region says what happened. */
+    function syncOrder(list) {
+      var rows = list.children;
+      Array.prototype.forEach.call(rows, function (li, i) {
+        var file = li.querySelector('select').value;
+        li.querySelector('label').textContent = 'Top-level file ' + (i + 1);
+        var up = li.querySelector('[data-move="up"]'), down = li.querySelector('[data-move="down"]');
+        up.querySelector('.is-sr-only').textContent = 'Move ' + file + ' up';
+        down.querySelector('.is-sr-only').textContent = 'Move ' + file + ' down';
+        var remove = li.querySelector('[data-remove]');
+        remove.querySelector('.is-sr-only').textContent = 'Remove ' + file + ' from the top-level files';
+        if (rows.length === 1) remove.setAttribute('aria-disabled', 'true'); else remove.removeAttribute('aria-disabled');
+        if (i === 0) up.setAttribute('aria-disabled', 'true'); else up.removeAttribute('aria-disabled');
+        if (i === rows.length - 1) down.setAttribute('aria-disabled', 'true'); else down.removeAttribute('aria-disabled');
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-move]');
+      if (!btn || btn.getAttribute('aria-disabled') === 'true') return;
+      var li = btn.closest('li'), list = li.parentNode, up = btn.dataset.move === 'up';
+      var other = up ? li.previousElementSibling : li.nextElementSibling;
+      if (!other) return;
+      list.insertBefore(up ? li : other, up ? other : li);
+      syncOrder(list);
+      btn.focus();
+      var place = Array.prototype.indexOf.call(list.children, li) + 1;
+      document.getElementById('top-status').textContent = li.querySelector('select').value + ' moved to place ' + place + ' of ' + list.children.length;
+    });
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-remove]');
+      if (!btn || btn.getAttribute('aria-disabled') === 'true') return;
+      var li = btn.closest('li'), list = li.parentNode, file = li.querySelector('select').value;
+      var next = li.nextElementSibling || li.previousElementSibling;
+      li.remove();
+      syncOrder(list);
+      next.querySelector('[data-remove]').focus();
+      document.getElementById('top-status').textContent = file + ' removed from the top-level files. ' + list.children.length + ' left';
+    });
+    document.addEventListener('change', function (e) {
+      var list = e.target.closest('.mock-toplevel');
+      if (list) syncOrder(list);
+    });
 
     var s = document.createElement('script');
     s.src = 'https://arxiv.github.io/design-system/docs/subnav.js';
