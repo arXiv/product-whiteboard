@@ -1,6 +1,6 @@
 <!doctype html>
-<!-- Mockup: where Submit's actions go, on every screen width, shown on the Upload Files and Review
-     Files steps. One page; each view is a URL parameter.
+<!-- Mockup: where Submit's actions go, on every screen width, shown on the Upload Files, Review
+     Files and Process Files steps. One page; each view is a URL parameter.
        (none)          Upload Files, before upload: the file field and Upload joined on one row, as
                        in a search form (forms.html, "Compact form"); the option under the row.
                        Upload is a secondary button: Continue is the page's only primary one, and
@@ -15,11 +15,23 @@
                             marked for deletion, Keep all and Download package in the bar of the
                             card that holds the table (tables.html, "Bulk actions"). The page's
                             actions are the only full-size buttons, below the rule
+       ?view=process        Process Files, while processing runs. The result and what can be done
+                            with it are one message: View PDF, View HTML and Reprocess sit inside
+                            it, under its words (alerts.html: a button group in an alert), and stay
+                            in place in every state. One that cannot act yet is unavailable, with
+                            the reason under the row. The words arrive in a container that is in
+                            the page from the start: role="status" while processing runs and when
+                            it succeeds, role="alert" when it fails
+       ?view=process-done   processing succeeded. The compiler summary is one card: its bar names
+                            the log and links to the raw log, the key to the highlights stays in
+                            view under the bar, and the log scrolls under the key (layouts.html,
+                            "Scrolling box", proposed for the design system)
+       ?view=process-error  processing failed: Continue waits, with the reason under it
      The page's actions, Go Back and Continue, close the main column on every step (forms.html: the
      action bar; buttons.html: .ds-btn-group--split), so a phone shows them in reading order, after
      the form. An action in the middle of a step, such as Upload, sits with the fields it sends.
-     Only the way forward, Continue, is a primary button. The sidebar holds help only, and
-     wraps below the form on a narrow screen. 
+     Only the way forward, Continue, is a primary button. The sidebar holds help only,
+     and wraps below the form on a narrow screen.
      actions.css holds what the design system does not provide yet.
      Public page. Every file name on this page is made up or generic. -->
 <html lang="en">
@@ -468,11 +480,267 @@
     </div>
   </main>
 </template>
+<template data-view="process" data-slot="steps">
+<nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
+  <ol role="list">
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Process Files">Process Files</span></a></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">8</span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span><span class="is-sr-only">, not available yet</span></span></li>
+  </ol>
+</nav>
+</template>
+<template data-view="process" data-slot="main">
+  <main id="main" class="ds-container">
+    <header class="ds-page-header">
+      <h1>Process files</h1>
+    </header>
+    <div>
+      <form action="#" method="post">
+        <div class="ds-alert">
+          <svg class="ds-alert-icon mock-spinner" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
+          <div class="ds-alert-content">
+            <div>
+              <div role="status">
+              <p class="ds-alert-title">Processing your files</p>
+              <p>This can take a minute. This page updates when processing has finished.</p>
+            </div>
+              <div role="alert"></div>
+            </div>
+            <div class="ds-btn-group">
+              <button class="ds-btn" type="button" aria-disabled="true" aria-describedby="result-why">View PDF</button>
+              <button class="ds-btn" type="button" aria-disabled="true" aria-describedby="result-why">View HTML</button>
+              <button class="ds-btn" type="submit" name="action" value="reprocess" aria-disabled="true" aria-describedby="result-why">Reprocess</button>
+            </div>
+            <p id="result-why">You can view the PDF and HTML, or reprocess, when processing finishes.</p>
+          </div>
+        </div>
+        <hr class="mock-actions-rule">
+      <div class="ds-btn-group ds-btn-group--split">
+        <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" aria-disabled="true" aria-describedby="continue-why">Continue</button>
+      </div>
+      <p class="ds-hint" id="continue-why">You can continue when processing finishes.</p>
+      </form>
+      <aside class="ds-sidebar" aria-labelledby="help-h">
+        <div>
+          <h2 id="help-h">About this step</h2>
+          <p>This step runs all files through a series of automatic checks and compiles TeX and LaTeX source packages into a PDF. <a href="#">Learn more about our compiler and included packages</a>.</p>
+        </div>
+        <div>
+          <h3 class="ds-panel-label">Avoid common causes of delay</h3>
+          <p>Double check captions, references and citations. For oversize submissions, fully complete your submission first, then request an exception.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</template>
+<template data-view="process-done" data-slot="steps">
+<nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
+  <ol role="list">
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Process Files">Process Files</span></a></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">8</span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span><span class="is-sr-only">, not available yet</span></span></li>
+  </ol>
+</nav>
+</template>
+<template data-view="process-done" data-slot="main">
+  <main id="main" class="ds-container">
+    <header class="ds-page-header">
+      <h1>Process files</h1>
+    </header>
+    <div>
+      <form action="#" method="post">
+        <div class="ds-alert ds-alert--success">
+          <svg class="ds-alert-icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+          <div class="ds-alert-content">
+            <div>
+              <div role="status">
+              <p class="ds-alert-title">Processing successful</p>
+              <p>Check the compiled PDF carefully for any undesired artifacts or errors. If you need to make corrections, return to the previous step and adjust your files, then reprocess your submission.</p>
+            </div>
+              <div role="alert"></div>
+            </div>
+            <div class="ds-btn-group">
+              <a class="ds-btn" href="#" target="_blank" rel="noopener">View PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="is-sr-only"> (opens in a new tab)</span></a>
+              <button class="ds-btn" type="button" aria-disabled="true" aria-describedby="result-why">View HTML</button>
+              <button class="ds-btn" type="submit" name="action" value="reprocess">Reprocess</button>
+            </div>
+            <p id="result-why">The HTML version is still being made. Reload this page to check again. You can continue without viewing HTML.</p>
+          </div>
+        </div>
+        <h2>TeX Live compiler summary</h2>
+        <p>Check the compiler log summary for any warnings and errors.</p>
+        <div class="ds-card">
+          <div class="ds-card-bar">
+            <p id="log-h"><strong>Marked-up log</strong></p>
+            <a href="#" target="_blank" rel="noopener">View raw log <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="is-sr-only"> (opens in a new tab)</span></a>
+          </div>
+          <div>
+            <h3 class="ds-panel-label" id="key-h">Highlight key</h3>
+            <ul class="mock-key" role="list" aria-labelledby="key-h">
+            <li><span class="mock-hl mock-hl--severe">Severe warnings/errors</span></li>
+            <li><span class="mock-hl mock-hl--important">Important warnings</span></li>
+            <li><span class="mock-hl mock-hl--general">General warnings/errors from packages</span></li>
+            <li><span class="mock-hl mock-hl--minor">Unimportant warnings/errors</span></li>
+            <li><span class="mock-hl mock-hl--positive">Positive event</span></li>
+            <li><span class="mock-hl mock-hl--info">Informational markup</span></li>
+            <li><span class="mock-hl mock-hl--help">References to help documentation</span></li>
+            <li><span class="mock-hl mock-hl--solution">Recommended solution</span></li>
+            </ul>
+          </div>
+          <div class="ds-scroll-box ds-scroll-box--mono" role="region" aria-labelledby="log-h" tabindex="0">
+<pre>This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025)
+entering extended mode
+file:line:error style messages enabled.
+**main.tex
+(./main.tex
+LaTeX2e &lt;2025-06-01&gt; patch level 1
+L3 programming layer &lt;2025-07-20&gt;
+(./aastex701.cls
+Document Class: aastex701 2025/05/09 Version 7.0.1/AAS markup document class
+(./main.aux)
+<span class="mock-hl mock-hl--important">LaTeX Warning: Citation `example2024' on page 3 undefined on input line 212.</span>
+<span class="mock-hl mock-hl--minor">Overfull \hbox (4.2pt too wide) in paragraph at lines 301--305</span>
+[1] [2] [3] [4] [5] [6] [7] [8]
+<span class="mock-hl mock-hl--positive">Output written on main.pdf (8 pages, 1104312 bytes).</span>
+Transcript written on main.log.</pre>
+          </div>
+        </div>
+        <hr class="mock-actions-rule">
+      <div class="ds-btn-group ds-btn-group--split">
+        <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next">Continue</button>
+      </div>
+      </form>
+      <aside class="ds-sidebar" aria-labelledby="help-h">
+        <div>
+          <h2 id="help-h">About this step</h2>
+          <p>This step runs all files through a series of automatic checks and compiles TeX and LaTeX source packages into a PDF. <a href="#">Learn more about our compiler and included packages</a>.</p>
+        </div>
+        <div>
+          <h3 class="ds-panel-label">Avoid common causes of delay</h3>
+          <p>Double check captions, references and citations. For oversize submissions, fully complete your submission first, then request an exception.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</template>
+<template data-view="process-error" data-slot="steps">
+<nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
+  <ol role="list">
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Process Files">Process Files</span></a></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">8</span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span><span class="is-sr-only">, not available yet</span></span></li>
+  </ol>
+</nav>
+</template>
+<template data-view="process-error" data-slot="main">
+  <main id="main" class="ds-container">
+    <header class="ds-page-header">
+      <h1>Process files</h1>
+    </header>
+    <div>
+      <form action="#" method="post">
+        <div class="ds-alert ds-alert--error">
+          <svg class="ds-alert-icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 16h.01"/><path d="M12 8v4"/><path d="M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z"/></svg>
+          <div class="ds-alert-content">
+            <div>
+              <div role="status"></div>
+              <div role="alert">
+              <p class="ds-alert-title">Processing failed</p>
+              <p>Your files could not be compiled into a PDF. Check the compiler summary for errors, return to the previous step and adjust your files, then reprocess your submission.</p>
+            </div>
+            </div>
+            <div class="ds-btn-group">
+              <button class="ds-btn" type="button" aria-disabled="true" aria-describedby="result-why">View PDF</button>
+              <button class="ds-btn" type="button" aria-disabled="true" aria-describedby="result-why">View HTML</button>
+              <button class="ds-btn" type="submit" name="action" value="reprocess">Reprocess</button>
+            </div>
+            <p id="result-why">There is no PDF or HTML to view until processing succeeds.</p>
+          </div>
+        </div>
+        <h2>TeX Live compiler summary</h2>
+        <p>Check the compiler log summary for any warnings and errors.</p>
+        <div class="ds-card">
+          <div class="ds-card-bar">
+            <p id="log-h"><strong>Marked-up log</strong></p>
+            <a href="#" target="_blank" rel="noopener">View raw log <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="is-sr-only"> (opens in a new tab)</span></a>
+          </div>
+          <div>
+            <h3 class="ds-panel-label" id="key-h">Highlight key</h3>
+            <ul class="mock-key" role="list" aria-labelledby="key-h">
+            <li><span class="mock-hl mock-hl--severe">Severe warnings/errors</span></li>
+            <li><span class="mock-hl mock-hl--important">Important warnings</span></li>
+            <li><span class="mock-hl mock-hl--general">General warnings/errors from packages</span></li>
+            <li><span class="mock-hl mock-hl--minor">Unimportant warnings/errors</span></li>
+            <li><span class="mock-hl mock-hl--positive">Positive event</span></li>
+            <li><span class="mock-hl mock-hl--info">Informational markup</span></li>
+            <li><span class="mock-hl mock-hl--help">References to help documentation</span></li>
+            <li><span class="mock-hl mock-hl--solution">Recommended solution</span></li>
+            </ul>
+          </div>
+          <div class="ds-scroll-box ds-scroll-box--mono" role="region" aria-labelledby="log-h" tabindex="0">
+<pre>This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025)
+entering extended mode
+file:line:error style messages enabled.
+**main.tex
+(./main.tex
+LaTeX2e &lt;2025-06-01&gt; patch level 1
+L3 programming layer &lt;2025-07-20&gt;
+(./aastex701.cls
+Document Class: aastex701 2025/05/09 Version 7.0.1/AAS markup document class
+(./main.aux)
+<span class="mock-hl mock-hl--severe">./main.tex:148: LaTeX Error: File `figure_2.png' not found.</span>
+<span class="mock-hl mock-hl--solution">Upload figure_2.png, or correct the file name on line 148 of main.tex.</span>
+<span class="mock-hl mock-hl--important">LaTeX Warning: Citation `example2024' on page 3 undefined on input line 212.</span>
+./main.tex:148: Emergency stop.
+<span class="mock-hl mock-hl--severe">No pages of output.</span>
+Transcript written on main.log.</pre>
+          </div>
+        </div>
+        <hr class="mock-actions-rule">
+      <div class="ds-btn-group ds-btn-group--split">
+        <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" aria-disabled="true" aria-describedby="continue-why">Continue</button>
+      </div>
+      <p class="ds-hint" id="continue-why">Correct the errors and reprocess to continue.</p>
+      </form>
+      <aside class="ds-sidebar" aria-labelledby="help-h">
+        <div>
+          <h2 id="help-h">About this step</h2>
+          <p>This step runs all files through a series of automatic checks and compiles TeX and LaTeX source packages into a PDF. <a href="#">Learn more about our compiler and included packages</a>.</p>
+        </div>
+        <div>
+          <h3 class="ds-panel-label">Avoid common causes of delay</h3>
+          <p>Double check captions, references and citations. For oversize submissions, fully complete your submission first, then request an exception.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</template>
 
 <script>
   /* Mockup only: swap in the view named by ?view=, build the view switcher, and stop the forms. */
   (function () {
-    var VIEWS = [["", "Upload · before", 5], ["uploaded", "Upload · after", 5], ["error", "Upload · error", 5], ["review", "Review Files", 6]];
+    var VIEWS = [["", "Upload · before", 5], ["uploaded", "Upload · after", 5], ["error", "Upload · error", 5], ["review", "Review Files", 6], ["process", "Process · running", 7], ["process-done", "Process · finished", 7], ["process-error", "Process · failed", 7]];
     var names = VIEWS.map(function (v) { return v[0]; });
     var view = new URLSearchParams(location.search).get('view') || '';
     if (names.indexOf(view) < 0) view = '';

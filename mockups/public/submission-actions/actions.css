@@ -67,3 +67,61 @@
 .mock-toplevel { display: grid; gap: var(--ds-space-2); margin: var(--ds-space-2) 0; padding: 0; list-style: none; }
 .mock-toplevel > li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; align-items: center; margin: 0; }
 .mock-toplevel > li > .ds-btn { align-self: stretch; }
+
+/* ── Process Files ─────────────────────────────────────────────────────────────────────────── */
+
+/* PROPOSED for design-system.css: the scrolling box (layouts.html, "Scrolling box"), copied from
+   the change proposed for the design system and here only until that change is published.
+   Long text that scrolls inside the page, so what comes after it stays near. A tinted ground sets
+   it apart from the page's own text, its text is one step smaller, and a soft shadow shows at the
+   top or bottom edge only while text is hidden past that edge. The monospace variant is for
+   machine text such as a log; a <pre> inside wraps, so nothing in the box scrolls sideways. Under
+   a card's header bar the card is the frame, so the box has none of its own. */
+.ds-scroll-box {
+  --ds-scroll-box-bg: color-mix(in srgb, var(--ds-text) 5%, var(--ds-surface));
+  max-block-size: 20rem;
+  overflow-y: auto;
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border: 1px solid var(--ds-border);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  background:
+    linear-gradient(var(--ds-scroll-box-bg) 40%, transparent) top / 100% 2rem no-repeat local,
+    linear-gradient(transparent, var(--ds-scroll-box-bg) 60%) bottom / 100% 2rem no-repeat local,
+    linear-gradient(rgba(0, 0, 0, 0.16), transparent) top / 100% 0.625rem no-repeat scroll,
+    linear-gradient(transparent, rgba(0, 0, 0, 0.16)) bottom / 100% 0.625rem no-repeat scroll,
+    var(--ds-scroll-box-bg);
+  margin: 0 0 var(--ds-space-4);
+}
+.ds-scroll-box:focus-visible { outline: 2px solid var(--ds-focus-ring); outline-offset: 2px; }
+.ds-scroll-box > :first-child { margin-block-start: 0; }
+.ds-scroll-box > :last-child { margin-block-end: 0; }
+.ds-scroll-box--mono { font-family: var(--ds-font-mono); }
+.ds-scroll-box pre { margin: 0; padding: 0; background: none; color: inherit; font-size: inherit; white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
+.ds-card:has(> .ds-card-bar) > .ds-scroll-box { margin: 0; border: 0; border-radius: 0; }
+
+/* PROPOSED for design-system.css: a link in an alert's text takes the alert's color and an
+   underline, and a link that is a button keeps the button's own look. Until that is published,
+   these two rules give the secondary button its own color back. */
+.ds-alert a.ds-btn { color: var(--ds-btn-secondary-fg); text-decoration: none; }
+.ds-alert a.ds-btn:is(:hover, :active) { color: var(--ds-btn-secondary-fg-hover); }
+
+/* MOCKUP ONLY, a candidate for design-system.css. A message for work in progress: the icon turns.
+   With reduced motion it stays still, and the words carry the meaning. */
+.mock-spinner { animation: mock-spin 1.2s steps(8) infinite; }
+@keyframes mock-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .mock-spinner { animation: none; } }
+
+/* MOCKUP ONLY. The key to the log's highlights and the highlights themselves: stand-ins for
+   Submit's own, which stay in Submit's stylesheet. The colors here are the design system's status
+   colors, not Submit's. The key is part of the log's card, between the bar and the log, so it
+   stays in view while the log scrolls. */
+.mock-key { display: flex; flex-wrap: wrap; gap: var(--ds-space-1) var(--ds-space-2); margin: 0; padding: 0; list-style: none; font-family: var(--ds-font-mono); font-size: 0.75rem; }
+.mock-key > li { margin: 0; }
+.mock-hl { padding: 0.1em 0.4em; border-radius: 3px; background: color-mix(in srgb, var(--ds-text) 7%, transparent); }
+.mock-hl--severe { background: var(--ds-error-bg); color: var(--ds-error-fg); font-weight: 600; box-shadow: inset 3px 0 0 var(--ds-error-border); }
+.mock-hl--important { background: var(--ds-error-bg); color: var(--ds-error-fg); }
+.mock-hl--general { background: var(--ds-warning-bg); color: var(--ds-warning-fg); }
+.mock-hl--minor { color: var(--ds-text-muted); }
+.mock-hl--positive { background: var(--ds-success-bg); color: var(--ds-success-fg); }
+.mock-hl--info, .mock-hl--help { background: var(--ds-info-bg); color: var(--ds-info-fg); }
