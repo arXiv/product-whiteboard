@@ -100,12 +100,6 @@
 .ds-scroll-box pre { margin: 0; padding: 0; background: none; color: inherit; font-size: inherit; white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
 .ds-card:has(> .ds-card-bar) > .ds-scroll-box { margin: 0; border: 0; border-radius: 0; }
 
-/* PROPOSED for design-system.css: a link in an alert's text takes the alert's color and an
-   underline, and a link that is a button keeps the button's own look. Until that is published,
-   these two rules give the secondary button its own color back. */
-.ds-alert a.ds-btn { color: var(--ds-btn-secondary-fg); text-decoration: none; }
-.ds-alert a.ds-btn:is(:hover, :active) { color: var(--ds-btn-secondary-fg-hover); }
-
 /* MOCKUP ONLY, a candidate for design-system.css. A message for work in progress: the icon turns.
    With reduced motion it stays still, and the words carry the meaning. */
 .mock-spinner { animation: mock-spin 1.2s steps(8) infinite; }

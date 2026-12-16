@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Mockup: where Submit's actions go, on every screen width, shown on the Upload Files, Review
-     Files and Process Files steps. One page; each view is a URL parameter.
+     Files, Process Files and Confirm steps. One page; each view is a URL parameter.
        (none)          Upload Files, before upload: the file field and Upload joined on one row, as
                        in a search form (forms.html, "Compact form"); the option under the row.
                        Upload is a secondary button: Continue is the page's only primary one, and
@@ -15,25 +15,43 @@
                             marked for deletion, Keep all and Download package in the bar of the
                             card that holds the table (tables.html, "Bulk actions"). The page's
                             actions are the only full-size buttons, below the rule
-       ?view=process        Process Files, while processing runs. The result and what can be done
-                            with it are one message: View PDF, View HTML and Reprocess sit inside
-                            it, under its words (alerts.html: a button group in an alert), and stay
-                            in place in every state. One that cannot act yet is unavailable, with
-                            the reason under the row. The words arrive in a container that is in
-                            the page from the start: role="status" while processing runs and when
-                            it succeeds, role="alert" when it fails
-       ?view=process-done   processing succeeded. The compiler summary is one card: its bar names
-                            the log and links to the raw log, the key to the highlights stays in
-                            view under the bar, and the log scrolls under the key (layouts.html,
-                            "Scrolling box", proposed for the design system)
+       ?view=process        Process Files, while processing runs. A short message reports the
+                            result, straight after the page heading (alerts.html, "Placement").
+                            Its words arrive in a container that is in the page from the start:
+                            role="status" while processing runs and when it succeeds, role="alert"
+                            when it fails. View PDF and View HTML are one group under the message,
+                            in place in every state; one that cannot act yet is unavailable, with
+                            the reason under the row
+       ?view=process-done   processing succeeded. The compiler summary is one card, introduced by
+                            the sentence above it: its bar names the summary and holds what acts on
+                            it, the link to the raw log and Reprocess; the key to the highlights
+                            stays in view under the bar, and the log scrolls under the key
+                            (layouts.html, "Scrolling box", proposed for the design system)
        ?view=process-error  processing failed: Continue waits, with the reason under it
+       ?view=confirm        Confirm, before the PDF has been previewed. The page heading is above
+                            the two columns, as on every step, and the main column and the sidebar
+                            start level under it. The main column has four groups, set apart by
+                            headings and space (organize-content.html: typography and proximity
+                            first; spacing.html: the proximity rule). What to do
+                            here, with links back to the steps that edit the submission; "Your
+                            submission", the paper in a plain card (cards.html, "Basic cards"), as
+                            the design system shows a paper in a list (papers.html, "A paper in a
+                            list": title, date, authors, abstract, details), with the subjects
+                            written out and the title one level below the section's heading;
+                            "Before you submit", with Preview PDF, View HTML and the
+                            confirmation; the page's actions, under the rule. Submit waits, with
+                            the reason under it; no message at the top of the page says so before
+                            the submitter has done anything. In this view Preview PDF and the
+                            checkbox work: Submit becomes available once the PDF has been opened
+                            and the box is checked
+       ?view=confirm-ready  the PDF has been previewed and the box is checked: Submit is available
      The page's actions, Go Back and Continue, close the main column on every step (forms.html: the
      action bar; buttons.html: .ds-btn-group--split), so a phone shows them in reading order, after
      the form. An action in the middle of a step, such as Upload, sits with the fields it sends.
-     Only the way forward, Continue, is a primary button. The sidebar holds help only,
+     Only the way forward, Continue or Submit, is a primary button. The sidebar holds help only,
      and wraps below the form on a narrow screen.
      actions.css holds what the design system does not provide yet.
-     Public page. Every file name on this page is made up or generic. -->
+     Public page. Every file name and the paper are made up; the authors are from mockups/NAMES.md. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -507,19 +525,18 @@
           <div class="ds-alert-content">
             <div>
               <div role="status">
-              <p class="ds-alert-title">Processing your files</p>
-              <p>This can take a minute. This page updates when processing has finished.</p>
-            </div>
+                <p class="ds-alert-title">Processing your files</p>
+                <p>This can take a minute. This page updates when processing has finished.</p>
+              </div>
               <div role="alert"></div>
             </div>
-            <div class="ds-btn-group">
-              <button class="ds-btn" type="button" aria-disabled="true" aria-describedby="result-why">View PDF</button>
-              <button class="ds-btn" type="button" aria-disabled="true" aria-describedby="result-why">View HTML</button>
-              <button class="ds-btn" type="submit" name="action" value="reprocess" aria-disabled="true" aria-describedby="result-why">Reprocess</button>
-            </div>
-            <p id="result-why">You can view the PDF and HTML, or reprocess, when processing finishes.</p>
           </div>
         </div>
+        <div class="ds-btn-group">
+          <button class="ds-btn" type="button" aria-disabled="true" aria-describedby="view-why">View PDF</button>
+          <button class="ds-btn" type="button" aria-disabled="true" aria-describedby="view-why">View HTML</button>
+        </div>
+        <p class="ds-hint" id="view-why">The PDF and HTML are ready to view when processing finishes.</p>
         <hr class="mock-actions-rule">
       <div class="ds-btn-group ds-btn-group--split">
         <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
@@ -567,28 +584,29 @@
           <div class="ds-alert-content">
             <div>
               <div role="status">
-              <p class="ds-alert-title">Processing successful</p>
-              <p>Check the compiled PDF carefully for any undesired artifacts or errors. If you need to make corrections, return to the previous step and adjust your files, then reprocess your submission.</p>
-            </div>
+                <p class="ds-alert-title">Processing successful</p>
+                <p>Check the compiled PDF carefully for any undesired artifacts or errors.</p>
+              </div>
               <div role="alert"></div>
             </div>
-            <div class="ds-btn-group">
-              <a class="ds-btn" href="#" target="_blank" rel="noopener">View PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="is-sr-only"> (opens in a new tab)</span></a>
-              <button class="ds-btn" type="button" aria-disabled="true" aria-describedby="result-why">View HTML</button>
-              <button class="ds-btn" type="submit" name="action" value="reprocess">Reprocess</button>
-            </div>
-            <p id="result-why">The HTML version is still being made. Reload this page to check again. You can continue without viewing HTML.</p>
           </div>
         </div>
-        <h2>TeX Live compiler summary</h2>
-        <p>Check the compiler log summary for any warnings and errors.</p>
+        <div class="ds-btn-group">
+          <a class="ds-btn" href="#" target="_blank" rel="noopener">View PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="is-sr-only"> (opens in a new tab)</span></a>
+          <button class="ds-btn" type="button" aria-disabled="true" aria-describedby="view-why">View HTML</button>
+        </div>
+        <p class="ds-hint" id="view-why">The HTML version is still being converted. Reload this page to check again. You can continue without viewing HTML.</p>
+        <p>Check the compiler summary for any warnings and errors. If you need to make corrections, return to the previous step and adjust your files, then reprocess your submission.</p>
         <div class="ds-card">
           <div class="ds-card-bar">
-            <p id="log-h"><strong>Marked-up log</strong></p>
-            <a href="#" target="_blank" rel="noopener">View raw log <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="is-sr-only"> (opens in a new tab)</span></a>
+            <p id="log-h"><strong>TeX Live compiler summary</strong></p>
+            <div class="ds-btn-group">
+              <a href="#" target="_blank" rel="noopener">View raw log <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="is-sr-only"> (opens in a new tab)</span></a>
+              <button class="ds-btn ds-btn-compact" type="submit" name="action" value="reprocess">Reprocess</button>
+            </div>
           </div>
           <div>
-            <h3 class="ds-panel-label" id="key-h">Highlight key</h3>
+            <p class="ds-panel-label" id="key-h">Highlight key</p>
             <ul class="mock-key" role="list" aria-labelledby="key-h">
             <li><span class="mock-hl mock-hl--severe">Severe warnings/errors</span></li>
             <li><span class="mock-hl mock-hl--important">Important warnings</span></li>
@@ -665,27 +683,28 @@ Transcript written on main.log.</pre>
             <div>
               <div role="status"></div>
               <div role="alert">
-              <p class="ds-alert-title">Processing failed</p>
-              <p>Your files could not be compiled into a PDF. Check the compiler summary for errors, return to the previous step and adjust your files, then reprocess your submission.</p>
+                <p class="ds-alert-title">Processing failed</p>
+                <p>Your files could not be compiled into a PDF.</p>
+              </div>
             </div>
-            </div>
-            <div class="ds-btn-group">
-              <button class="ds-btn" type="button" aria-disabled="true" aria-describedby="result-why">View PDF</button>
-              <button class="ds-btn" type="button" aria-disabled="true" aria-describedby="result-why">View HTML</button>
-              <button class="ds-btn" type="submit" name="action" value="reprocess">Reprocess</button>
-            </div>
-            <p id="result-why">There is no PDF or HTML to view until processing succeeds.</p>
           </div>
         </div>
-        <h2>TeX Live compiler summary</h2>
-        <p>Check the compiler log summary for any warnings and errors.</p>
+        <div class="ds-btn-group">
+          <button class="ds-btn" type="button" aria-disabled="true" aria-describedby="view-why">View PDF</button>
+          <button class="ds-btn" type="button" aria-disabled="true" aria-describedby="view-why">View HTML</button>
+        </div>
+        <p class="ds-hint" id="view-why">There is no PDF or HTML to view until processing succeeds.</p>
+        <p>Check the compiler summary for any warnings and errors. If you need to make corrections, return to the previous step and adjust your files, then reprocess your submission.</p>
         <div class="ds-card">
           <div class="ds-card-bar">
-            <p id="log-h"><strong>Marked-up log</strong></p>
-            <a href="#" target="_blank" rel="noopener">View raw log <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="is-sr-only"> (opens in a new tab)</span></a>
+            <p id="log-h"><strong>TeX Live compiler summary</strong></p>
+            <div class="ds-btn-group">
+              <a href="#" target="_blank" rel="noopener">View raw log <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="is-sr-only"> (opens in a new tab)</span></a>
+              <button class="ds-btn ds-btn-compact" type="submit" name="action" value="reprocess">Reprocess</button>
+            </div>
           </div>
           <div>
-            <h3 class="ds-panel-label" id="key-h">Highlight key</h3>
+            <p class="ds-panel-label" id="key-h">Highlight key</p>
             <ul class="mock-key" role="list" aria-labelledby="key-h">
             <li><span class="mock-hl mock-hl--severe">Severe warnings/errors</span></li>
             <li><span class="mock-hl mock-hl--important">Important warnings</span></li>
@@ -736,11 +755,160 @@ Transcript written on main.log.</pre>
     </div>
   </main>
 </template>
+<template data-view="confirm" data-slot="steps">
+<nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
+  <ol role="list">
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span></a></li>
+  </ol>
+</nav>
+</template>
+<template data-view="confirm" data-slot="main">
+  <main id="main" class="ds-container">
+    <header class="ds-page-header">
+      <h1>Confirm and submit</h1>
+    </header>
+    <div>
+      <div>
+        <p>Review your submission and make any edits before submitting to arXiv. To make a change, go back to <a href="#">License</a>, <a href="#">Upload Files</a> or <a href="#">Metadata</a>. Making edits after submitting will remove your paper from the announcement queue and a new timestamp will be assigned after resubmitting.</p>
+        <h2>Your submission</h2>
+        <div class="ds-card">
+        <div class="ds-paper">
+          <h3>A placeholder title for this submission</h3>
+          <p class="ds-paper-when"><span class="ds-date-row">Submitted <time datetime="2026-12-14">14&nbsp;Dec&nbsp;2026</time>&nbsp;UTC</span></p>
+          <p class="ds-link-list">Maren Aaltonen, Olumide Adebayo, Lena Fischer</p>
+          <p>We study the convergence behaviour of stochastic gradient methods on non-convex objectives arising in deep network training. Existing analyses typically assume bounded gradient noise, an assumption that is violated in practice by the heavy-tailed gradient distributions observed in transformer architectures. We relax this assumption and prove convergence under a weaker moment condition, obtaining rates that degrade gracefully as the tail index decreases.</p>
+          <dl class="ds-data-list">
+            <div><dt>Comments</dt><dd>12 pages, 4 figures</dd></div>
+            <div><dt>Subjects</dt><dd><strong>Computation and Language (cs.CL)</strong>; Computational Complexity (cs.CC)</dd></div>
+          </dl>
+        </div>
+        </div>
+        <form action="#" method="post" data-confirm>
+          <h2>Before you submit</h2>
+          <div class="ds-btn-group">
+            <a class="ds-btn" href="#" target="_blank" rel="noopener" data-preview>Preview PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="is-sr-only"> (opens in a new tab)</span></a>
+            <a class="ds-btn" href="#" target="_blank" rel="noopener">View HTML <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="is-sr-only"> (opens in a new tab)</span></a>
+          </div>
+          <label class="ds-check"><input type="checkbox" name="confirm" required aria-required="true"><span>By checking this box, I confirm that I have reviewed my submission as it will appear on arXiv.</span></label>
+          <hr class="mock-actions-rule">
+      <div class="ds-btn-group ds-btn-group--split">
+        <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" aria-disabled="true" aria-describedby="continue-why">Submit</button>
+      </div>
+      <p class="ds-hint" id="continue-why">Preview your PDF to submit.</p>
+        </form>
+      </div>
+      <aside class="ds-sidebar" aria-labelledby="help-h">
+        <div>
+          <h2 id="help-h">Editing after submitting</h2>
+          <p>Once your submission has been announced, amendments to the files or core metadata may only be made through <a href="#">replacement</a> or <a href="#">withdrawal</a>. The license selection is permanent for this version and cannot be amended.</p>
+          <p>Content that <a href="#">can be edited at any time</a> after announcement and without a new revision:</p>
+          <ul>
+            <li>Journal reference</li>
+            <li>DOI</li>
+            <li>MSC or ACM classification</li>
+            <li>Report number</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="ds-panel-label">Citing your paper</h3>
+          <p>A citation link with your final arXiv identifier is not available until after the submission is accepted and published.</p>
+        </div>
+        <div>
+          <h3 class="ds-panel-label">Submission agreement</h3>
+          <p><a href="#">Download a copy of your submission agreement</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</template>
+<template data-view="confirm-ready" data-slot="steps">
+<nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
+  <ol role="list">
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span></a></li>
+  </ol>
+</nav>
+</template>
+<template data-view="confirm-ready" data-slot="main">
+  <main id="main" class="ds-container">
+    <header class="ds-page-header">
+      <h1>Confirm and submit</h1>
+    </header>
+    <div>
+      <div>
+        <p>Review your submission and make any edits before submitting to arXiv. To make a change, go back to <a href="#">License</a>, <a href="#">Upload Files</a> or <a href="#">Metadata</a>. Making edits after submitting will remove your paper from the announcement queue and a new timestamp will be assigned after resubmitting.</p>
+        <h2>Your submission</h2>
+        <div class="ds-card">
+        <div class="ds-paper">
+          <h3>A placeholder title for this submission</h3>
+          <p class="ds-paper-when"><span class="ds-date-row">Submitted <time datetime="2026-12-14">14&nbsp;Dec&nbsp;2026</time>&nbsp;UTC</span></p>
+          <p class="ds-link-list">Maren Aaltonen, Olumide Adebayo, Lena Fischer</p>
+          <p>We study the convergence behaviour of stochastic gradient methods on non-convex objectives arising in deep network training. Existing analyses typically assume bounded gradient noise, an assumption that is violated in practice by the heavy-tailed gradient distributions observed in transformer architectures. We relax this assumption and prove convergence under a weaker moment condition, obtaining rates that degrade gracefully as the tail index decreases.</p>
+          <dl class="ds-data-list">
+            <div><dt>Comments</dt><dd>12 pages, 4 figures</dd></div>
+            <div><dt>Subjects</dt><dd><strong>Computation and Language (cs.CL)</strong>; Computational Complexity (cs.CC)</dd></div>
+          </dl>
+        </div>
+        </div>
+        <form action="#" method="post" data-confirm data-previewed>
+          <h2>Before you submit</h2>
+          <div class="ds-btn-group">
+            <a class="ds-btn" href="#" target="_blank" rel="noopener" data-preview>Preview PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="is-sr-only"> (opens in a new tab)</span></a>
+            <a class="ds-btn" href="#" target="_blank" rel="noopener">View HTML <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="is-sr-only"> (opens in a new tab)</span></a>
+          </div>
+          <label class="ds-check"><input type="checkbox" name="confirm" required aria-required="true" checked><span>By checking this box, I confirm that I have reviewed my submission as it will appear on arXiv.</span></label>
+          <hr class="mock-actions-rule">
+      <div class="ds-btn-group ds-btn-group--split">
+        <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next">Submit</button>
+      </div>
+        </form>
+      </div>
+      <aside class="ds-sidebar" aria-labelledby="help-h">
+        <div>
+          <h2 id="help-h">Editing after submitting</h2>
+          <p>Once your submission has been announced, amendments to the files or core metadata may only be made through <a href="#">replacement</a> or <a href="#">withdrawal</a>. The license selection is permanent for this version and cannot be amended.</p>
+          <p>Content that <a href="#">can be edited at any time</a> after announcement and without a new revision:</p>
+          <ul>
+            <li>Journal reference</li>
+            <li>DOI</li>
+            <li>MSC or ACM classification</li>
+            <li>Report number</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="ds-panel-label">Citing your paper</h3>
+          <p>A citation link with your final arXiv identifier is not available until after the submission is accepted and published.</p>
+        </div>
+        <div>
+          <h3 class="ds-panel-label">Submission agreement</h3>
+          <p><a href="#">Download a copy of your submission agreement</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</template>
 
 <script>
   /* Mockup only: swap in the view named by ?view=, build the view switcher, and stop the forms. */
   (function () {
-    var VIEWS = [["", "Upload · before", 5], ["uploaded", "Upload · after", 5], ["error", "Upload · error", 5], ["review", "Review Files", 6], ["process", "Process · running", 7], ["process-done", "Process · finished", 7], ["process-error", "Process · failed", 7]];
+    var VIEWS = [["", "Upload · before", 5], ["uploaded", "Upload · after", 5], ["error", "Upload · error", 5], ["review", "Review Files", 6], ["process", "Process · running", 7], ["process-done", "Process · finished", 7], ["process-error", "Process · failed", 7], ["confirm", "Confirm · before preview", 9], ["confirm-ready", "Confirm · ready", 9]];
     var names = VIEWS.map(function (v) { return v[0]; });
     var view = new URLSearchParams(location.search).get('view') || '';
     if (names.indexOf(view) < 0) view = '';
@@ -818,6 +986,39 @@ Transcript written on main.log.</pre>
       var list = e.target.closest('.mock-toplevel');
       if (list) syncOrder(list);
     });
+
+    /* Mockup only: on Confirm, Submit waits for the PDF to be opened and the box to be checked,
+       and the line under it says which of the two is still to do. */
+    var confirmForm = document.querySelector('[data-confirm]');
+    if (confirmForm) {
+      var submit = confirmForm.querySelector('[value="next"]');
+      var box = confirmForm.querySelector('[name="confirm"]');
+      var syncConfirm = function () {
+        var previewed = confirmForm.hasAttribute('data-previewed');
+        var why = document.getElementById('continue-why');
+        if (previewed && box.checked) {
+          submit.removeAttribute('aria-disabled');
+          submit.removeAttribute('aria-describedby');
+          if (why) why.remove();
+          return;
+        }
+        if (!why) {
+          why = document.createElement('p');
+          why.className = 'ds-hint';
+          why.id = 'continue-why';
+          submit.closest('.ds-btn-group').after(why);
+        }
+        submit.setAttribute('aria-disabled', 'true');
+        submit.setAttribute('aria-describedby', 'continue-why');
+        why.textContent = previewed ? 'Check the box to submit.' : 'Preview your PDF to submit.';
+      };
+      confirmForm.querySelector('[data-preview]').addEventListener('click', function (e) {
+        e.preventDefault();   /* the mockup has no PDF to open */
+        confirmForm.setAttribute('data-previewed', '');
+        syncConfirm();
+      });
+      box.addEventListener('change', syncConfirm);
+    }
 
     var s = document.createElement('script');
     s.src = 'https://arxiv.github.io/design-system/docs/subnav.js';
