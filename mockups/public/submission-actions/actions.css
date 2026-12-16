@@ -16,6 +16,8 @@
 .mock-bar a:visited { color: var(--ds-text); }
 .mock-bar a[aria-current] { background: var(--ds-text); color: var(--ds-canvas); border-color: var(--ds-text); }
 .mock-bar span { color: var(--ds-text-muted); margin-inline-end: 4px; }
+.mock-bar label { color: var(--ds-text-muted); margin-inline-end: 8px; }
+.mock-bar select { font: inherit; color: var(--ds-text); background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: 4px; padding: 2px 4px; }
 
 /* PROPOSED for design-system.css. The sidebar's text: IBM Plex Sans Condensed at the sidebar's own
    13px, in the muted text color, with its heading as a label (the look of .ds-panel-label). The
@@ -96,7 +98,9 @@
 .ds-scroll-box:focus-visible { outline: 2px solid var(--ds-focus-ring); outline-offset: 2px; }
 .ds-scroll-box > :first-child { margin-block-start: 0; }
 .ds-scroll-box > :last-child { margin-block-end: 0; }
-.ds-scroll-box--mono { font-family: var(--ds-font-mono); }
+.ds-scroll-box :is(h2, h3, h4) { font-size: 1rem; }
+.ds-scroll-box--mono,
+.ds-scroll-box--mono :is(h2, h3, h4) { font-family: var(--ds-font-mono); }
 .ds-scroll-box pre { margin: 0; padding: 0; background: none; color: inherit; font-size: inherit; white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
 .ds-card:has(> .ds-card-bar) > .ds-scroll-box { margin: 0; border: 0; border-radius: 0; }
 
@@ -108,8 +112,10 @@
 
 /* MOCKUP ONLY. The key to the log's highlights and the highlights themselves: stand-ins for
    Submit's own, which stay in Submit's stylesheet. The colors here are the design system's status
-   colors, not Submit's. The key is part of the log's card, between the bar and the log, so it
-   stays in view while the log scrolls. */
+   colors, not Submit's. The key is a panel of its own at the top of the scrolling box, on the box's
+   ground, and scrolls away with the log, so the log has the whole box. */
+.mock-key-box { margin: 0 0 var(--ds-space-3); padding: var(--ds-space-3) var(--ds-space-4); background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: 6px; }
+.mock-key-box > .ds-panel-label { margin: 0 0 var(--ds-space-2); }
 .mock-key { display: flex; flex-wrap: wrap; gap: var(--ds-space-1) var(--ds-space-2); margin: 0; padding: 0; list-style: none; font-family: var(--ds-font-mono); font-size: 0.75rem; }
 .mock-key > li { margin: 0; }
 .mock-hl { padding: 0.1em 0.4em; border-radius: 3px; background: color-mix(in srgb, var(--ds-text) 7%, transparent); }
@@ -119,3 +125,31 @@
 .mock-hl--minor { color: var(--ds-text-muted); }
 .mock-hl--positive { background: var(--ds-success-bg); color: var(--ds-success-fg); }
 .mock-hl--info, .mock-hl--help { background: var(--ds-info-bg); color: var(--ds-info-fg); }
+
+/* ── Verify User ───────────────────────────────────────────────────────────────────────────── */
+
+/* PROPOSED for design-system.css. A card is 16px from a paragraph or a list that follows it
+   (cards.html); an option that follows a card had no space at all. The same 16px. */
+:where(.ds-card + .ds-check) { margin-top: var(--ds-space-4); }
+
+/* ── Agreement ─────────────────────────────────────────────────────────────────────────────── */
+
+/* PROPOSED for design-system.css: an unavailable checkbox or radio (forms.html, "Validation"),
+   copied from the change proposed for the design system and here only until that change is
+   published. A browser grays the box only for disabled and leaves aria-disabled looking ready to
+   tick, so the box is drawn here: the disabled button's wash and a gray edge, with the label in
+   the disabled text color. aria-disabled does not stop a click: the page's script has to. */
+:where(.ds-page) input:is([type="checkbox"], [type="radio"]):is(:disabled, [aria-disabled="true"]):not([role="switch"]) {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  border: 1px solid var(--ds-text-disabled);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--ds-text) 8%, transparent);
+  cursor: not-allowed;
+}
+.ds-check:has(input:is(:disabled, [aria-disabled="true"])) { cursor: not-allowed; }
+.ds-check input:is(:disabled, [aria-disabled="true"]) + span { color: var(--ds-text-disabled); }
+@media (forced-colors: active) {
+  :where(.ds-page) input:is([type="checkbox"], [type="radio"]):is(:disabled, [aria-disabled="true"]):not([role="switch"]) { border-color: GrayText; }
+}

@@ -1,34 +1,53 @@
 <!doctype html>
-<!-- Mockup: where Submit's actions go, on every screen width, shown on the Upload Files, Review
-     Files, Process Files and Confirm steps. One page; each view is a URL parameter.
-       (none)          Upload Files, before upload: the file field and Upload joined on one row, as
+<!-- Mockup: Submit's nine steps, with each step's actions in the same place on every screen width.
+     One page; each view is a URL parameter, and ?view=1 to ?view=9 are the nine steps. With no
+     parameter the page shows Upload Files, as it is written. The steps are joined up: Go Back and Continue lead to
+     the step before and after, and a completed step in the steps bar is a link to its page. A step
+     that is not available yet is not a link, as in Submit.
+       ?view=1              Verify User. The account's details in a data card (cards.html, "Data
+                            cards"), read-only; the confirmation under it. Continue waits for it
+       ?view=2              Agreement. The agreement in a scrolling box, monospace, with a link to
+                            its full text (layouts.html, "Scrolling box", proposed for the design
+                            system). The checkbox is unavailable until the end of the agreement has
+                            been in view, with the reason under it (forms.html, "Validation")
+       ?view=3              License. One question in three groups of options, each a fieldset with
+                            its legend, and each option's own hint under it (forms.html, "Fields").
+                            The sidebar's two buttons are links: they lead to other pages
+       ?view=4              Category. The primary category, and the cross-list categories as
+                            removable tags (tags.html) over the control that adds one. Submit's own
+                            search box stands here as a plain select
+       ?view=8              Metadata. Nine fields in one column; the optional ones say so in their
+                            labels (forms.html, "Fields")
+       Each of these five has a second view, such as ?view=1-ready, with its answers given and
+       Continue available.
+       ?view=5         Upload Files, before upload: the file field and Upload joined on one row, as
                        in a search form (forms.html, "Compact form"); the option under the row.
                        Upload is a secondary button: Continue is the page's only primary one, and
                        waits
-       ?view=uploaded  after upload: the files are listed and Continue is available
-       ?view=error     after upload, when a further upload failed: an alert below the page heading
+       ?view=5-uploaded  after upload: the files are listed and Continue is available
+       ?view=5-error   after upload, when a further upload failed: an alert below the page heading
                        and the message under the field's row (forms.html, "Validation")
-       ?view=review         Review Files, after a scan that marked unused files and reported a
+       ?view=6              Review Files, after a scan that marked unused files and reported a
                             missing one. Each group of controls keeps its own actions inside the
                             group: Move up, Move down and Remove at the end of each top-level
                             file's row, and Add top-level file under the list; the count of files
                             marked for deletion, Keep all and Download package in the bar of the
                             card that holds the table (tables.html, "Bulk actions"). The page's
                             actions are the only full-size buttons, below the rule
-       ?view=process        Process Files, while processing runs. A short message reports the
+       ?view=7-running      Process Files, while processing runs. A short message reports the
                             result, straight after the page heading (alerts.html, "Placement").
                             Its words arrive in a container that is in the page from the start:
                             role="status" while processing runs and when it succeeds, role="alert"
                             when it fails. View PDF and View HTML are one group under the message,
                             in place in every state; one that cannot act yet is unavailable, with
                             the reason under the row
-       ?view=process-done   processing succeeded. The compiler summary is one card, introduced by
+       ?view=7              processing succeeded. The compiler summary is one card, introduced by
                             the sentence above it: its bar names the summary and holds what acts on
                             it, the link to the raw log and Reprocess; the key to the highlights
-                            stays in view under the bar, and the log scrolls under the key
+                            is a panel at the top of the scrolling box and scrolls with the log
                             (layouts.html, "Scrolling box", proposed for the design system)
-       ?view=process-error  processing failed: Continue waits, with the reason under it
-       ?view=confirm        Confirm, before the PDF has been previewed. The page heading is above
+       ?view=7-error        processing failed: Continue waits, with the reason under it
+       ?view=9              Confirm, before the PDF has been previewed. The page heading is above
                             the two columns, as on every step, and the main column and the sidebar
                             start level under it. The main column has four groups, set apart by
                             headings and space (organize-content.html: typography and proximity
@@ -44,14 +63,15 @@
                             the submitter has done anything. In this view Preview PDF and the
                             checkbox work: Submit becomes available once the PDF has been opened
                             and the box is checked
-       ?view=confirm-ready  the PDF has been previewed and the box is checked: Submit is available
+       ?view=9-ready        the PDF has been previewed and the box is checked: Submit is available
      The page's actions, Go Back and Continue, close the main column on every step (forms.html: the
      action bar; buttons.html: .ds-btn-group--split), so a phone shows them in reading order, after
      the form. An action in the middle of a step, such as Upload, sits with the fields it sends.
      Only the way forward, Continue or Submit, is a primary button. The sidebar holds help only,
      and wraps below the form on a narrow screen.
      actions.css holds what the design system does not provide yet.
-     Public page. Every file name and the paper are made up; the authors are from mockups/NAMES.md. -->
+     Public page. Every file name and the paper are made up; the authors are from mockups/NAMES.md. The person on Verify User is from mockups/NAMES.md too, with the
+     institution and email address that file allows. The agreement's text is a placeholder. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -66,8 +86,8 @@
 <body class="ds-page">
   <a class="ds-skip-link" href="#main">Skip to main content</a>
 
-  <!-- MOCKUP ONLY: the view switcher, on a step with more than one view. Not part of the design. -->
-  <nav class="mock-bar" aria-label="Mockup views" id="mock-bar"><span>view:</span></nav>
+  <!-- MOCKUP ONLY: the step and view switcher. Not part of the design. -->
+  <nav class="mock-bar" aria-label="Mockup views" id="mock-bar"><label>step: <select id="mock-step"><option value="1">1 Verify User</option><option value="2">2 Agreement</option><option value="3">3 License</option><option value="4">4 Category</option><option value="5">5 Upload Files</option><option value="6">6 Review Files</option><option value="7">7 Process Files</option><option value="8">8 Metadata</option><option value="9">9 Confirm</option></select></label><span>view:</span></nav>
 
   <header class="ds-site-header">
     <a href="#" class="ds-site-header-logo" aria-label="archive home">
@@ -90,10 +110,10 @@
 
   <nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
   <ol role="list">
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=1-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=2-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=3-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=4-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
     <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">5</span><span class="ds-step-label" data-label="Upload Files">Upload Files</span></a></li>
     <li><span><span class="ds-step-number" aria-hidden="true">6</span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, not available yet</span></span></li>
     <li><span><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, not available yet</span></span></li>
@@ -112,7 +132,7 @@
         <form class="mock-upload" action="#" method="post">
           <label class="ds-label" for="f-file">Choose a file</label>
           <input class="ds-input" id="f-file" type="file">
-          <button class="ds-btn" type="submit" name="action" value="upload">Upload</button>
+          <button class="ds-btn" type="submit" name="action" value="upload" data-goto="5-uploaded">Upload</button>
           
           <label class="ds-check"><input type="checkbox" name="ancillary"><span>Ancillary file</span></label>
           <a href="#">About ancillary files</a>
@@ -123,8 +143,8 @@
         <form action="#" method="post">
         <hr class="mock-actions-rule">
       <div class="ds-btn-group ds-btn-group--split">
-        <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
-        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" aria-disabled="true" aria-describedby="continue-why">Continue</button>
+        <button class="ds-btn" type="submit" name="action" value="previous" data-goto="4-ready">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="6" aria-disabled="true" aria-describedby="continue-why">Continue</button>
       </div>
       <p class="ds-hint" id="continue-why">Upload your paper to continue.</p>
         </form>
@@ -178,13 +198,13 @@
     </div>
   </footer>
 
-<template data-view="uploaded" data-slot="steps">
+<template data-view="5-uploaded" data-slot="steps">
 <nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
   <ol role="list">
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=1-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=2-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=3-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=4-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
     <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">5</span><span class="ds-step-label" data-label="Upload Files">Upload Files</span></a></li>
     <li><span><span class="ds-step-number" aria-hidden="true">6</span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, not available yet</span></span></li>
     <li><span><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, not available yet</span></span></li>
@@ -193,7 +213,7 @@
   </ol>
 </nav>
 </template>
-<template data-view="uploaded" data-slot="main">
+<template data-view="5-uploaded" data-slot="main">
   <main id="main" class="ds-container">
     <header class="ds-page-header">
       <h1>Upload files</h1>
@@ -211,7 +231,7 @@
         <form class="mock-upload" action="#" method="post">
           <label class="ds-label" for="f-file">Choose a file</label>
           <input class="ds-input" id="f-file" type="file">
-          <button class="ds-btn" type="submit" name="action" value="upload">Upload</button>
+          <button class="ds-btn" type="submit" name="action" value="upload" data-goto="5-uploaded">Upload</button>
           
           <label class="ds-check"><input type="checkbox" name="ancillary"><span>Ancillary file</span></label>
           <a href="#">About ancillary files</a>
@@ -239,8 +259,8 @@
         <form action="#" method="post">
         <hr class="mock-actions-rule">
       <div class="ds-btn-group ds-btn-group--split">
-        <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
-        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next">Continue</button>
+        <button class="ds-btn" type="submit" name="action" value="previous" data-goto="4-ready">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="6">Continue</button>
       </div>
         </form>
       </div>
@@ -275,13 +295,13 @@
     </div>
   </main>
 </template>
-<template data-view="error" data-slot="steps">
+<template data-view="5-error" data-slot="steps">
 <nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
   <ol role="list">
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=1-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=2-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=3-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=4-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
     <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">5</span><span class="ds-step-label" data-label="Upload Files">Upload Files</span></a></li>
     <li><span><span class="ds-step-number" aria-hidden="true">6</span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, not available yet</span></span></li>
     <li><span><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, not available yet</span></span></li>
@@ -290,7 +310,7 @@
   </ol>
 </nav>
 </template>
-<template data-view="error" data-slot="main">
+<template data-view="5-error" data-slot="main">
   <main id="main" class="ds-container">
     <header class="ds-page-header">
       <h1>Upload files</h1>
@@ -308,7 +328,7 @@
         <form class="mock-upload" action="#" method="post">
           <label class="ds-label" for="f-file">Choose a file</label>
           <input class="ds-input is-invalid" id="f-file" type="file" aria-invalid="true" aria-describedby="f-file-error">
-          <button class="ds-btn" type="submit" name="action" value="upload">Upload</button>
+          <button class="ds-btn" type="submit" name="action" value="upload" data-goto="5-uploaded">Upload</button>
           <p class="field-error" id="f-file-error"><span class="is-sr-only">Error: </span>File names can contain only a-z A-Z 0-9 . , - _ and no spaces. Rename the file and upload it again.</p>
           <label class="ds-check"><input type="checkbox" name="ancillary"><span>Ancillary file</span></label>
           <a href="#">About ancillary files</a>
@@ -336,8 +356,8 @@
         <form action="#" method="post">
         <hr class="mock-actions-rule">
       <div class="ds-btn-group ds-btn-group--split">
-        <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
-        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next">Continue</button>
+        <button class="ds-btn" type="submit" name="action" value="previous" data-goto="4-ready">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="6">Continue</button>
       </div>
         </form>
       </div>
@@ -372,14 +392,511 @@
     </div>
   </main>
 </template>
-<template data-view="review" data-slot="steps">
+<template data-view="1" data-slot="steps">
 <nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
   <ol role="list">
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">1</span><span class="ds-step-label" data-label="Verify User">Verify User</span></a></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">2</span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">3</span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">4</span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">5</span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">6</span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">8</span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span><span class="is-sr-only">, not available yet</span></span></li>
+  </ol>
+</nav>
+</template>
+<template data-view="1" data-slot="main">
+  <main id="main" class="ds-container">
+    <header class="ds-page-header">
+      <h1>Verify your contact information</h1>
+    </header>
+    <div>
+      <form action="#" method="post" novalidate data-gate="Check the box to confirm your contact information.">
+        <p>Review your contact information for accuracy or <a href="#">edit your contact information</a> before proceeding. If you are under 18 years of age (minor) you must complete the <a href="#" target="_blank" rel="noopener">arXiv parent/guardian consent form <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="is-sr-only"> (opens in a new tab)</span></a> before proceeding to submit your Work.</p>
+        <section class="ds-card ds-card--data" aria-label="Your contact information">
+          <dl>
+            <div><dt>First or given name(s)</dt><dd>Maren</dd></div>
+            <div><dt>Last or family name(s)</dt><dd>Aaltonen</dd></div>
+            <div><dt>Suffix</dt><dd>None</dd></div>
+            <div><dt>Affiliation</dt><dd>University of Lindmark</dd></div>
+            <div><dt>E-mail</dt><dd>maren.aaltonen@example.edu</dd></div>
+          </dl>
+        </section>
+        <label class="ds-check"><input type="checkbox" name="verified" required><span>I confirm that my contact information is correct</span></label>
+        <hr class="mock-actions-rule">
+      <div class="ds-btn-group ds-btn-group--split">
+        <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="2" aria-disabled="true" aria-describedby="continue-why">Continue</button>
+      </div>
+      <p class="ds-hint" id="continue-why">Check the box to confirm your contact information.</p>
+      </form>
+      <aside class="ds-sidebar" aria-labelledby="help-h">
+        <div>
+          <h2 id="help-h">About this step</h2>
+          <p>A current email address is required to complete submission. Your email address is viewable to <a href="#">registered arXiv users</a>.</p>
+          <p>Complete and accurate authorship is required and will be <a href="#">displayed in the public metadata</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</template>
+<template data-view="1-ready" data-slot="steps">
+<nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
+  <ol role="list">
+    <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">1</span><span class="ds-step-label" data-label="Verify User">Verify User</span></a></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">2</span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">3</span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">4</span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">5</span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">6</span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">8</span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span><span class="is-sr-only">, not available yet</span></span></li>
+  </ol>
+</nav>
+</template>
+<template data-view="1-ready" data-slot="main">
+  <main id="main" class="ds-container">
+    <header class="ds-page-header">
+      <h1>Verify your contact information</h1>
+    </header>
+    <div>
+      <form action="#" method="post" novalidate data-gate="Check the box to confirm your contact information.">
+        <p>Review your contact information for accuracy or <a href="#">edit your contact information</a> before proceeding. If you are under 18 years of age (minor) you must complete the <a href="#" target="_blank" rel="noopener">arXiv parent/guardian consent form <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="is-sr-only"> (opens in a new tab)</span></a> before proceeding to submit your Work.</p>
+        <section class="ds-card ds-card--data" aria-label="Your contact information">
+          <dl>
+            <div><dt>First or given name(s)</dt><dd>Maren</dd></div>
+            <div><dt>Last or family name(s)</dt><dd>Aaltonen</dd></div>
+            <div><dt>Suffix</dt><dd>None</dd></div>
+            <div><dt>Affiliation</dt><dd>University of Lindmark</dd></div>
+            <div><dt>E-mail</dt><dd>maren.aaltonen@example.edu</dd></div>
+          </dl>
+        </section>
+        <label class="ds-check"><input type="checkbox" name="verified" required checked><span>I confirm that my contact information is correct</span></label>
+        <hr class="mock-actions-rule">
+      <div class="ds-btn-group ds-btn-group--split">
+        <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="2">Continue</button>
+      </div>
+      </form>
+      <aside class="ds-sidebar" aria-labelledby="help-h">
+        <div>
+          <h2 id="help-h">About this step</h2>
+          <p>A current email address is required to complete submission. Your email address is viewable to <a href="#">registered arXiv users</a>.</p>
+          <p>Complete and accurate authorship is required and will be <a href="#">displayed in the public metadata</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</template>
+<template data-view="2" data-slot="steps">
+<nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
+  <ol role="list">
+    <li><a href="?view=1-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">2</span><span class="ds-step-label" data-label="Agreement">Agreement</span></a></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">3</span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">4</span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">5</span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">6</span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">8</span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span><span class="is-sr-only">, not available yet</span></span></li>
+  </ol>
+</nav>
+</template>
+<template data-view="2" data-slot="main">
+  <main id="main" class="ds-container">
+    <header class="ds-page-header">
+      <h1>Submission agreement</h1>
+    </header>
+    <div>
+      <form action="#" method="post" novalidate data-gate="Check the box to accept the agreement.">
+        <p>Scroll to read and accept the arXiv Submission Agreement before proceeding.</p>
+        <div class="ds-card">
+          <div class="ds-card-bar">
+            <p id="agreement-h"><strong>arXiv Submission Agreement</strong></p>
+            <a href="#" target="_blank" rel="noopener">Open the full text <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="is-sr-only"> (opens in a new tab)</span></a>
+          </div>
+          <div class="ds-scroll-box ds-scroll-box--mono" role="region" aria-labelledby="agreement-h" tabindex="0" data-agreement>
+            <p><strong>Placeholder text.</strong> This stands in for the arXiv Submission Agreement, which this mockup does not reproduce.</p>
+            <h2>First section</h2>
+            <p>Placeholder for the first section of the agreement. In Submit, the agreement's own words appear here, and the reader scrolls through all of them before accepting.</p>
+            <h2>Second section</h2>
+            <p>Placeholder for the second section of the agreement. In Submit, the agreement's own words appear here, and the reader scrolls through all of them before accepting.</p>
+            <h2>Third section</h2>
+            <p>Placeholder for the third section of the agreement. In Submit, the agreement's own words appear here, and the reader scrolls through all of them before accepting.</p>
+            <h2>Fourth section</h2>
+            <p>Placeholder for the fourth section of the agreement. In Submit, the agreement's own words appear here, and the reader scrolls through all of them before accepting.</p>
+            <h2>Fifth section</h2>
+            <p>Placeholder for the fifth section of the agreement. In Submit, the agreement's own words appear here, and the reader scrolls through all of them before accepting.</p>
+            <p>This is the end of the agreement. Reaching it makes the checkbox below available.</p>
+          </div>
+        </div>
+        <p>By submitting to arXiv I acknowledge I have read and agree to the Submission Agreement. To achieve arXiv's mission of research and archiving in the public interest, I further understand and agree that, if accepted by arXiv.org, my Work will be permanently preserved online and can be viewed or downloaded by anyone.</p>
+        <label class="ds-check"><input type="checkbox" name="agree" data-agree required aria-disabled="true" aria-describedby="agree-hint"><span>By checking this box, I agree to the policies listed on this page.</span></label>
+        <p class="ds-hint" id="agree-hint">Scroll to the end of the agreement above to accept it.</p>
+        <hr class="mock-actions-rule">
+      <div class="ds-btn-group ds-btn-group--split">
+        <button class="ds-btn" type="submit" name="action" value="previous" data-goto="1-ready">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="3" aria-disabled="true" aria-describedby="continue-why">Continue</button>
+      </div>
+      <p class="ds-hint" id="continue-why">Check the box to accept the agreement.</p>
+      </form>
+      <aside class="ds-sidebar" aria-labelledby="help-h">
+        <div>
+          <h2 id="help-h">About this step</h2>
+          <p>You must read and accept the arXiv Submission Agreement to submit. The checkbox becomes available when you reach the end of the agreement.</p>
+          <p>You can download a copy of your agreement on the Confirm step.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</template>
+<template data-view="2-ready" data-slot="steps">
+<nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
+  <ol role="list">
+    <li><a href="?view=1-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">2</span><span class="ds-step-label" data-label="Agreement">Agreement</span></a></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">3</span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">4</span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">5</span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">6</span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">8</span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span><span class="is-sr-only">, not available yet</span></span></li>
+  </ol>
+</nav>
+</template>
+<template data-view="2-ready" data-slot="main">
+  <main id="main" class="ds-container">
+    <header class="ds-page-header">
+      <h1>Submission agreement</h1>
+    </header>
+    <div>
+      <form action="#" method="post" novalidate data-gate="Check the box to accept the agreement.">
+        <p>Scroll to read and accept the arXiv Submission Agreement before proceeding.</p>
+        <div class="ds-card">
+          <div class="ds-card-bar">
+            <p id="agreement-h"><strong>arXiv Submission Agreement</strong></p>
+            <a href="#" target="_blank" rel="noopener">Open the full text <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="is-sr-only"> (opens in a new tab)</span></a>
+          </div>
+          <div class="ds-scroll-box ds-scroll-box--mono" role="region" aria-labelledby="agreement-h" tabindex="0" data-agreement>
+            <p><strong>Placeholder text.</strong> This stands in for the arXiv Submission Agreement, which this mockup does not reproduce.</p>
+            <h2>First section</h2>
+            <p>Placeholder for the first section of the agreement. In Submit, the agreement's own words appear here, and the reader scrolls through all of them before accepting.</p>
+            <h2>Second section</h2>
+            <p>Placeholder for the second section of the agreement. In Submit, the agreement's own words appear here, and the reader scrolls through all of them before accepting.</p>
+            <h2>Third section</h2>
+            <p>Placeholder for the third section of the agreement. In Submit, the agreement's own words appear here, and the reader scrolls through all of them before accepting.</p>
+            <h2>Fourth section</h2>
+            <p>Placeholder for the fourth section of the agreement. In Submit, the agreement's own words appear here, and the reader scrolls through all of them before accepting.</p>
+            <h2>Fifth section</h2>
+            <p>Placeholder for the fifth section of the agreement. In Submit, the agreement's own words appear here, and the reader scrolls through all of them before accepting.</p>
+            <p>This is the end of the agreement. Reaching it makes the checkbox below available.</p>
+          </div>
+        </div>
+        <p>By submitting to arXiv I acknowledge I have read and agree to the Submission Agreement. To achieve arXiv's mission of research and archiving in the public interest, I further understand and agree that, if accepted by arXiv.org, my Work will be permanently preserved online and can be viewed or downloaded by anyone.</p>
+        <label class="ds-check"><input type="checkbox" name="agree" data-agree required checked><span>By checking this box, I agree to the policies listed on this page.</span></label>
+        <hr class="mock-actions-rule">
+      <div class="ds-btn-group ds-btn-group--split">
+        <button class="ds-btn" type="submit" name="action" value="previous" data-goto="1-ready">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="3">Continue</button>
+      </div>
+      </form>
+      <aside class="ds-sidebar" aria-labelledby="help-h">
+        <div>
+          <h2 id="help-h">About this step</h2>
+          <p>You must read and accept the arXiv Submission Agreement to submit. The checkbox becomes available when you reach the end of the agreement.</p>
+          <p>You can download a copy of your agreement on the Confirm step.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</template>
+<template data-view="3" data-slot="steps">
+<nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
+  <ol role="list">
+    <li><a href="?view=1-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=2-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">3</span><span class="ds-step-label" data-label="License">License</span></a></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">4</span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">5</span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">6</span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">8</span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span><span class="is-sr-only">, not available yet</span></span></li>
+  </ol>
+</nav>
+</template>
+<template data-view="3" data-slot="main">
+  <main id="main" class="ds-container">
+    <header class="ds-page-header">
+      <h1>Use of author's work</h1>
+    </header>
+    <div>
+      <form action="#" method="post" novalidate data-gate="Choose a license, or choose not to add one.">
+        <p>By submitting to arXiv, you agree to grant arXiv a perpetual non-exclusive license, as outlined in the Submission Agreement. This license is automatically applied to all Work on arXiv.</p>
+        <p>You may elect to apply an additional license, including a Creative Commons (CC) license, to allow for wider sharing and reuse. You must own or control copyright in the Work if applying a CC license. Be aware that your chosen license cannot be revoked.</p>
+        <p>As the submitter, you are fully responsible for determining the appropriate license for the Work. arXiv encourages you to consult with your own institution, funders, and journal publishers to ensure you have the right to grant arXiv a perpetual non-exclusive license and to apply a CC license if you choose to do so.</p>
+        <p>If you elect to add an additional license, please consider selecting from the options below. If you need a license not listed, indicate it in a prominent location in your work.</p>
+        <div class="ds-alert ds-alert--info">
+          <svg class="ds-alert-icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <div class="ds-alert-content">
+            <p class="ds-alert-title">Looking for the arXiv license?</p>
+            <p>It is part of the Submission Agreement and does not need to be explicitly chosen. You may choose an additional license below.</p>
+          </div>
+        </div>
+        <fieldset class="ds-field ds-field--full">
+          <legend class="ds-label">Creative Commons licenses</legend>
+          <label class="ds-check"><input type="radio" name="license" value="cc-by" required aria-describedby="lic-cc-by-hint"><span>CC BY: Creative Commons Attribution</span></label>
+          <p class="ds-hint" id="lic-cc-by-hint">This license allows reusers to distribute, remix, adapt, and build upon the material in any medium or format, so long as attribution is given to the creator. The license allows for commercial use.</p>
+          <label class="ds-check"><input type="radio" name="license" value="cc-by-sa" required aria-describedby="lic-cc-by-sa-hint"><span>CC BY-SA: Creative Commons Attribution-ShareAlike</span></label>
+          <p class="ds-hint" id="lic-cc-by-sa-hint">This license allows reusers to distribute, remix, adapt, and build upon the material in any medium or format, so long as attribution is given to the creator. The license allows for commercial use. If you remix, adapt, or build upon the material, you must license the modified material under identical terms.</p>
+          <label class="ds-check"><input type="radio" name="license" value="cc-by-nc-sa" required aria-describedby="lic-cc-by-nc-sa-hint"><span>CC BY-NC-SA: Creative Commons Attribution-Noncommercial-ShareAlike</span></label>
+          <p class="ds-hint" id="lic-cc-by-nc-sa-hint">This license allows reusers to distribute, remix, adapt, and build upon the material in any medium or format for noncommercial purposes only, and only so long as attribution is given to the creator. If you remix, adapt, or build upon the material, you must license the modified material under identical terms.</p>
+          <label class="ds-check"><input type="radio" name="license" value="cc-by-nc-nd" required aria-describedby="lic-cc-by-nc-nd-hint"><span>CC BY-NC-ND: Creative Commons Attribution-Noncommercial-NoDerivatives</span></label>
+          <p class="ds-hint" id="lic-cc-by-nc-nd-hint">This license allows reusers to copy and distribute the material in any medium or format in unadapted form only, for noncommercial purposes only, and only so long as attribution is given to the creator.</p>
+        </fieldset>
+        <fieldset class="ds-field ds-field--full">
+          <legend class="ds-label">(Non-governmental) Waive rights and dedicate to worldwide public domain</legend>
+          <label class="ds-check"><input type="radio" name="license" value="cc-zero" required aria-describedby="lic-cc-zero-hint"><span>CC Zero: No Rights Reserved</span></label>
+          <p class="ds-hint" id="lic-cc-zero-hint">CC Zero is a public dedication tool, which allows creators to give up their copyright and put their works into the worldwide public domain. CC0 allows reusers to distribute, remix, adapt, and build upon the material in any medium or format, with no conditions.</p>
+        </fieldset>
+        <fieldset class="ds-field ds-field--full">
+          <legend class="ds-label">No additional license</legend>
+          <label class="ds-check"><input type="radio" name="license" value="none" required><span>I do not wish to add any of these licenses.</span></label>
+        </fieldset>
+        <hr class="mock-actions-rule">
+      <div class="ds-btn-group ds-btn-group--split">
+        <button class="ds-btn" type="submit" name="action" value="previous" data-goto="2-ready">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="4" aria-disabled="true" aria-describedby="continue-why">Continue</button>
+      </div>
+      <p class="ds-hint" id="continue-why">Choose a license, or choose not to add one.</p>
+      </form>
+      <aside class="ds-sidebar" aria-labelledby="help-h">
+        <div>
+          <h2 id="help-h">Choosing a license</h2>
+          <p>Trying to decide which Creative Commons license is right for you? You may find these resources useful:</p>
+          <ul>
+            <li><a href="#">CC license comparison table</a></li>
+            <li><a href="#" target="_blank" rel="noopener">Creative Commons licenses <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="is-sr-only"> (opens in a new tab)</span></a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+</template>
+<template data-view="3-ready" data-slot="steps">
+<nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
+  <ol role="list">
+    <li><a href="?view=1-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=2-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">3</span><span class="ds-step-label" data-label="License">License</span></a></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">4</span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">5</span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">6</span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">8</span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span><span class="is-sr-only">, not available yet</span></span></li>
+  </ol>
+</nav>
+</template>
+<template data-view="3-ready" data-slot="main">
+  <main id="main" class="ds-container">
+    <header class="ds-page-header">
+      <h1>Use of author's work</h1>
+    </header>
+    <div>
+      <form action="#" method="post" novalidate data-gate="Choose a license, or choose not to add one.">
+        <p>By submitting to arXiv, you agree to grant arXiv a perpetual non-exclusive license, as outlined in the Submission Agreement. This license is automatically applied to all Work on arXiv.</p>
+        <p>You may elect to apply an additional license, including a Creative Commons (CC) license, to allow for wider sharing and reuse. You must own or control copyright in the Work if applying a CC license. Be aware that your chosen license cannot be revoked.</p>
+        <p>As the submitter, you are fully responsible for determining the appropriate license for the Work. arXiv encourages you to consult with your own institution, funders, and journal publishers to ensure you have the right to grant arXiv a perpetual non-exclusive license and to apply a CC license if you choose to do so.</p>
+        <p>If you elect to add an additional license, please consider selecting from the options below. If you need a license not listed, indicate it in a prominent location in your work.</p>
+        <div class="ds-alert ds-alert--info">
+          <svg class="ds-alert-icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <div class="ds-alert-content">
+            <p class="ds-alert-title">Looking for the arXiv license?</p>
+            <p>It is part of the Submission Agreement and does not need to be explicitly chosen. You may choose an additional license below.</p>
+          </div>
+        </div>
+        <fieldset class="ds-field ds-field--full">
+          <legend class="ds-label">Creative Commons licenses</legend>
+          <label class="ds-check"><input type="radio" name="license" value="cc-by" required aria-describedby="lic-cc-by-hint" checked><span>CC BY: Creative Commons Attribution</span></label>
+          <p class="ds-hint" id="lic-cc-by-hint">This license allows reusers to distribute, remix, adapt, and build upon the material in any medium or format, so long as attribution is given to the creator. The license allows for commercial use.</p>
+          <label class="ds-check"><input type="radio" name="license" value="cc-by-sa" required aria-describedby="lic-cc-by-sa-hint"><span>CC BY-SA: Creative Commons Attribution-ShareAlike</span></label>
+          <p class="ds-hint" id="lic-cc-by-sa-hint">This license allows reusers to distribute, remix, adapt, and build upon the material in any medium or format, so long as attribution is given to the creator. The license allows for commercial use. If you remix, adapt, or build upon the material, you must license the modified material under identical terms.</p>
+          <label class="ds-check"><input type="radio" name="license" value="cc-by-nc-sa" required aria-describedby="lic-cc-by-nc-sa-hint"><span>CC BY-NC-SA: Creative Commons Attribution-Noncommercial-ShareAlike</span></label>
+          <p class="ds-hint" id="lic-cc-by-nc-sa-hint">This license allows reusers to distribute, remix, adapt, and build upon the material in any medium or format for noncommercial purposes only, and only so long as attribution is given to the creator. If you remix, adapt, or build upon the material, you must license the modified material under identical terms.</p>
+          <label class="ds-check"><input type="radio" name="license" value="cc-by-nc-nd" required aria-describedby="lic-cc-by-nc-nd-hint"><span>CC BY-NC-ND: Creative Commons Attribution-Noncommercial-NoDerivatives</span></label>
+          <p class="ds-hint" id="lic-cc-by-nc-nd-hint">This license allows reusers to copy and distribute the material in any medium or format in unadapted form only, for noncommercial purposes only, and only so long as attribution is given to the creator.</p>
+        </fieldset>
+        <fieldset class="ds-field ds-field--full">
+          <legend class="ds-label">(Non-governmental) Waive rights and dedicate to worldwide public domain</legend>
+          <label class="ds-check"><input type="radio" name="license" value="cc-zero" required aria-describedby="lic-cc-zero-hint"><span>CC Zero: No Rights Reserved</span></label>
+          <p class="ds-hint" id="lic-cc-zero-hint">CC Zero is a public dedication tool, which allows creators to give up their copyright and put their works into the worldwide public domain. CC0 allows reusers to distribute, remix, adapt, and build upon the material in any medium or format, with no conditions.</p>
+        </fieldset>
+        <fieldset class="ds-field ds-field--full">
+          <legend class="ds-label">No additional license</legend>
+          <label class="ds-check"><input type="radio" name="license" value="none" required><span>I do not wish to add any of these licenses.</span></label>
+        </fieldset>
+        <hr class="mock-actions-rule">
+      <div class="ds-btn-group ds-btn-group--split">
+        <button class="ds-btn" type="submit" name="action" value="previous" data-goto="2-ready">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="4">Continue</button>
+      </div>
+      </form>
+      <aside class="ds-sidebar" aria-labelledby="help-h">
+        <div>
+          <h2 id="help-h">Choosing a license</h2>
+          <p>Trying to decide which Creative Commons license is right for you? You may find these resources useful:</p>
+          <ul>
+            <li><a href="#">CC license comparison table</a></li>
+            <li><a href="#" target="_blank" rel="noopener">Creative Commons licenses <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="is-sr-only"> (opens in a new tab)</span></a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+</template>
+<template data-view="4" data-slot="steps">
+<nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
+  <ol role="list">
+    <li><a href="?view=1-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=2-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=3-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">4</span><span class="ds-step-label" data-label="Category">Category</span></a></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">5</span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">6</span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">8</span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span><span class="is-sr-only">, not available yet</span></span></li>
+  </ol>
+</nav>
+</template>
+<template data-view="4" data-slot="main">
+  <main id="main" class="ds-container">
+    <header class="ds-page-header">
+      <h1>Suggest a category</h1>
+    </header>
+    <div>
+      <form action="#" method="post" novalidate data-gate="Choose a primary category to continue.">
+        <div class="ds-field ds-field--full">
+          <label class="ds-label" for="f-primary">Primary category suggestion</label>
+          <select class="ds-input" id="f-primary" name="primary" required aria-required="true">
+            <option value=""></option>
+            <option>cond-mat.soft Soft Condensed Matter</option>
+            <option>cs.CC Computational Complexity</option>
+            <option>cs.CL Computation and Language</option>
+            <option>math.CO Combinatorics</option>
+            <option>physics.optics Optics</option>
+            <option>stat.ML Machine Learning</option>
+          </select>
+        </div>
+        <div class="ds-field ds-field--full">
+          <label class="ds-label" for="f-cross">Cross-list category suggestion<span class="label-optional">(optional)</span></label>
+          <ul class="ds-tag-list" id="cross-chosen" role="list" aria-label="Cross-list categories chosen" hidden></ul>
+          <select class="ds-input" id="f-cross" aria-describedby="f-cross-hint">
+            <option value="">Choose a category to add</option>
+            <option>cond-mat.soft Soft Condensed Matter</option>
+            <option>cs.CC Computational Complexity</option>
+            <option>cs.CL Computation and Language</option>
+            <option>math.CO Combinatorics</option>
+            <option>physics.optics Optics</option>
+            <option>stat.ML Machine Learning</option>
+          </select>
+          <p class="ds-hint" id="f-cross-hint">Optional cross listings can be used to suggest overlapping interest for the submission. Note that readers consider excessive or inappropriate cross-listing to be bad etiquette. <a href="#">Learn more about cross-listing</a>.</p>
+        </div>
+        <hr class="mock-actions-rule">
+      <div class="ds-btn-group ds-btn-group--split">
+        <button class="ds-btn" type="submit" name="action" value="previous" data-goto="3-ready">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="5" aria-disabled="true" aria-describedby="continue-why">Continue</button>
+      </div>
+      <p class="ds-hint" id="continue-why">Choose a primary category to continue.</p>
+      </form>
+      <aside class="ds-sidebar" aria-labelledby="help-h">
+        <div>
+          <h2 id="help-h">About this step</h2>
+          <p>Category suggestion is subject to moderation. Selecting a poor fit may cause a delay in announcement. View a <a href="#" target="_blank" rel="noopener">complete list of categories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="is-sr-only"> (opens in a new tab)</span></a> to check for fit.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</template>
+<template data-view="4-ready" data-slot="steps">
+<nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
+  <ol role="list">
+    <li><a href="?view=1-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=2-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=3-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">4</span><span class="ds-step-label" data-label="Category">Category</span></a></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">5</span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">6</span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">8</span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, not available yet</span></span></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span><span class="is-sr-only">, not available yet</span></span></li>
+  </ol>
+</nav>
+</template>
+<template data-view="4-ready" data-slot="main">
+  <main id="main" class="ds-container">
+    <header class="ds-page-header">
+      <h1>Suggest a category</h1>
+    </header>
+    <div>
+      <form action="#" method="post" novalidate data-gate="Choose a primary category to continue.">
+        <div class="ds-field ds-field--full">
+          <label class="ds-label" for="f-primary">Primary category suggestion</label>
+          <select class="ds-input" id="f-primary" name="primary" required aria-required="true">
+            <option value=""></option>
+            <option>cond-mat.soft Soft Condensed Matter</option>
+            <option>cs.CC Computational Complexity</option>
+            <option selected>cs.CL Computation and Language</option>
+            <option>math.CO Combinatorics</option>
+            <option>physics.optics Optics</option>
+            <option>stat.ML Machine Learning</option>
+          </select>
+        </div>
+        <div class="ds-field ds-field--full">
+          <label class="ds-label" for="f-cross">Cross-list category suggestion<span class="label-optional">(optional)</span></label>
+          <ul class="ds-tag-list" id="cross-chosen" role="list" aria-label="Cross-list categories chosen">
+            <li><span class="ds-tag ds-tag--keep-case">cs.CC Computational Complexity <button class="ds-tag-remove" type="button"><span aria-hidden="true">✕</span><span class="is-sr-only">Remove cs.CC Computational Complexity</span></button></span></li>
+          </ul>
+          <select class="ds-input" id="f-cross" aria-describedby="f-cross-hint">
+            <option value="">Choose a category to add</option>
+            <option>cond-mat.soft Soft Condensed Matter</option>
+            <option>cs.CC Computational Complexity</option>
+            <option>cs.CL Computation and Language</option>
+            <option>math.CO Combinatorics</option>
+            <option>physics.optics Optics</option>
+            <option>stat.ML Machine Learning</option>
+          </select>
+          <p class="ds-hint" id="f-cross-hint">Optional cross listings can be used to suggest overlapping interest for the submission. Note that readers consider excessive or inappropriate cross-listing to be bad etiquette. <a href="#">Learn more about cross-listing</a>.</p>
+        </div>
+        <hr class="mock-actions-rule">
+      <div class="ds-btn-group ds-btn-group--split">
+        <button class="ds-btn" type="submit" name="action" value="previous" data-goto="3-ready">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="5">Continue</button>
+      </div>
+      </form>
+      <aside class="ds-sidebar" aria-labelledby="help-h">
+        <div>
+          <h2 id="help-h">About this step</h2>
+          <p>Category suggestion is subject to moderation. Selecting a poor fit may cause a delay in announcement. View a <a href="#" target="_blank" rel="noopener">complete list of categories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="is-sr-only"> (opens in a new tab)</span></a> to check for fit.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</template>
+<template data-view="6" data-slot="steps">
+<nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
+  <ol role="list">
+    <li><a href="?view=1-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=2-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=3-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=4-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=5-uploaded"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, completed</span></a></li>
     <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">6</span><span class="ds-step-label" data-label="Review Files">Review Files</span></a></li>
     <li><span><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, not available yet</span></span></li>
     <li><span><span class="ds-step-number" aria-hidden="true">8</span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, not available yet</span></span></li>
@@ -387,7 +904,7 @@
   </ol>
 </nav>
 </template>
-<template data-view="review" data-slot="main">
+<template data-view="6" data-slot="main">
   <main id="main" class="ds-container">
     <header class="ds-page-header">
       <h1>Review files</h1>
@@ -473,8 +990,8 @@
         </div>
         <hr class="mock-actions-rule">
       <div class="ds-btn-group ds-btn-group--split">
-        <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
-        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next">Continue</button>
+        <button class="ds-btn" type="submit" name="action" value="previous" data-goto="5-uploaded">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="7">Continue</button>
       </div>
       </form>
       <aside class="ds-sidebar" aria-labelledby="help-h">
@@ -498,22 +1015,22 @@
     </div>
   </main>
 </template>
-<template data-view="process" data-slot="steps">
+<template data-view="7-running" data-slot="steps">
 <nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
   <ol role="list">
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=1-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=2-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=3-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=4-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=5-uploaded"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=6"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, completed</span></a></li>
     <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Process Files">Process Files</span></a></li>
     <li><span><span class="ds-step-number" aria-hidden="true">8</span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, not available yet</span></span></li>
     <li><span><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span><span class="is-sr-only">, not available yet</span></span></li>
   </ol>
 </nav>
 </template>
-<template data-view="process" data-slot="main">
+<template data-view="7-running" data-slot="main">
   <main id="main" class="ds-container">
     <header class="ds-page-header">
       <h1>Process files</h1>
@@ -539,8 +1056,8 @@
         <p class="ds-hint" id="view-why">The PDF and HTML are ready to view when processing finishes.</p>
         <hr class="mock-actions-rule">
       <div class="ds-btn-group ds-btn-group--split">
-        <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
-        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" aria-disabled="true" aria-describedby="continue-why">Continue</button>
+        <button class="ds-btn" type="submit" name="action" value="previous" data-goto="6">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="8" aria-disabled="true" aria-describedby="continue-why">Continue</button>
       </div>
       <p class="ds-hint" id="continue-why">You can continue when processing finishes.</p>
       </form>
@@ -557,22 +1074,22 @@
     </div>
   </main>
 </template>
-<template data-view="process-done" data-slot="steps">
+<template data-view="7" data-slot="steps">
 <nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
   <ol role="list">
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=1-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=2-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=3-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=4-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=5-uploaded"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=6"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, completed</span></a></li>
     <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Process Files">Process Files</span></a></li>
     <li><span><span class="ds-step-number" aria-hidden="true">8</span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, not available yet</span></span></li>
     <li><span><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span><span class="is-sr-only">, not available yet</span></span></li>
   </ol>
 </nav>
 </template>
-<template data-view="process-done" data-slot="main">
+<template data-view="7" data-slot="main">
   <main id="main" class="ds-container">
     <header class="ds-page-header">
       <h1>Process files</h1>
@@ -605,20 +1122,20 @@
               <button class="ds-btn ds-btn-compact" type="submit" name="action" value="reprocess">Reprocess</button>
             </div>
           </div>
-          <div>
-            <p class="ds-panel-label" id="key-h">Highlight key</p>
-            <ul class="mock-key" role="list" aria-labelledby="key-h">
-            <li><span class="mock-hl mock-hl--severe">Severe warnings/errors</span></li>
-            <li><span class="mock-hl mock-hl--important">Important warnings</span></li>
-            <li><span class="mock-hl mock-hl--general">General warnings/errors from packages</span></li>
-            <li><span class="mock-hl mock-hl--minor">Unimportant warnings/errors</span></li>
-            <li><span class="mock-hl mock-hl--positive">Positive event</span></li>
-            <li><span class="mock-hl mock-hl--info">Informational markup</span></li>
-            <li><span class="mock-hl mock-hl--help">References to help documentation</span></li>
-            <li><span class="mock-hl mock-hl--solution">Recommended solution</span></li>
-            </ul>
-          </div>
           <div class="ds-scroll-box ds-scroll-box--mono" role="region" aria-labelledby="log-h" tabindex="0">
+            <div class="mock-key-box">
+              <p class="ds-panel-label" id="key-h">Highlight key</p>
+              <ul class="mock-key" role="list" aria-labelledby="key-h">
+              <li><span class="mock-hl mock-hl--severe">Severe warnings/errors</span></li>
+              <li><span class="mock-hl mock-hl--important">Important warnings</span></li>
+              <li><span class="mock-hl mock-hl--general">General warnings/errors from packages</span></li>
+              <li><span class="mock-hl mock-hl--minor">Unimportant warnings/errors</span></li>
+              <li><span class="mock-hl mock-hl--positive">Positive event</span></li>
+              <li><span class="mock-hl mock-hl--info">Informational markup</span></li>
+              <li><span class="mock-hl mock-hl--help">References to help documentation</span></li>
+              <li><span class="mock-hl mock-hl--solution">Recommended solution</span></li>
+              </ul>
+            </div>
 <pre>This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025)
 entering extended mode
 file:line:error style messages enabled.
@@ -638,8 +1155,8 @@ Transcript written on main.log.</pre>
         </div>
         <hr class="mock-actions-rule">
       <div class="ds-btn-group ds-btn-group--split">
-        <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
-        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next">Continue</button>
+        <button class="ds-btn" type="submit" name="action" value="previous" data-goto="6">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="8">Continue</button>
       </div>
       </form>
       <aside class="ds-sidebar" aria-labelledby="help-h">
@@ -655,22 +1172,22 @@ Transcript written on main.log.</pre>
     </div>
   </main>
 </template>
-<template data-view="process-error" data-slot="steps">
+<template data-view="7-error" data-slot="steps">
 <nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
   <ol role="list">
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=1-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=2-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=3-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=4-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=5-uploaded"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=6"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, completed</span></a></li>
     <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">7</span><span class="ds-step-label" data-label="Process Files">Process Files</span></a></li>
     <li><span><span class="ds-step-number" aria-hidden="true">8</span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, not available yet</span></span></li>
     <li><span><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span><span class="is-sr-only">, not available yet</span></span></li>
   </ol>
 </nav>
 </template>
-<template data-view="process-error" data-slot="main">
+<template data-view="7-error" data-slot="main">
   <main id="main" class="ds-container">
     <header class="ds-page-header">
       <h1>Process files</h1>
@@ -703,20 +1220,20 @@ Transcript written on main.log.</pre>
               <button class="ds-btn ds-btn-compact" type="submit" name="action" value="reprocess">Reprocess</button>
             </div>
           </div>
-          <div>
-            <p class="ds-panel-label" id="key-h">Highlight key</p>
-            <ul class="mock-key" role="list" aria-labelledby="key-h">
-            <li><span class="mock-hl mock-hl--severe">Severe warnings/errors</span></li>
-            <li><span class="mock-hl mock-hl--important">Important warnings</span></li>
-            <li><span class="mock-hl mock-hl--general">General warnings/errors from packages</span></li>
-            <li><span class="mock-hl mock-hl--minor">Unimportant warnings/errors</span></li>
-            <li><span class="mock-hl mock-hl--positive">Positive event</span></li>
-            <li><span class="mock-hl mock-hl--info">Informational markup</span></li>
-            <li><span class="mock-hl mock-hl--help">References to help documentation</span></li>
-            <li><span class="mock-hl mock-hl--solution">Recommended solution</span></li>
-            </ul>
-          </div>
           <div class="ds-scroll-box ds-scroll-box--mono" role="region" aria-labelledby="log-h" tabindex="0">
+            <div class="mock-key-box">
+              <p class="ds-panel-label" id="key-h">Highlight key</p>
+              <ul class="mock-key" role="list" aria-labelledby="key-h">
+              <li><span class="mock-hl mock-hl--severe">Severe warnings/errors</span></li>
+              <li><span class="mock-hl mock-hl--important">Important warnings</span></li>
+              <li><span class="mock-hl mock-hl--general">General warnings/errors from packages</span></li>
+              <li><span class="mock-hl mock-hl--minor">Unimportant warnings/errors</span></li>
+              <li><span class="mock-hl mock-hl--positive">Positive event</span></li>
+              <li><span class="mock-hl mock-hl--info">Informational markup</span></li>
+              <li><span class="mock-hl mock-hl--help">References to help documentation</span></li>
+              <li><span class="mock-hl mock-hl--solution">Recommended solution</span></li>
+              </ul>
+            </div>
 <pre>This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025)
 entering extended mode
 file:line:error style messages enabled.
@@ -737,8 +1254,8 @@ Transcript written on main.log.</pre>
         </div>
         <hr class="mock-actions-rule">
       <div class="ds-btn-group ds-btn-group--split">
-        <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
-        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" aria-disabled="true" aria-describedby="continue-why">Continue</button>
+        <button class="ds-btn" type="submit" name="action" value="previous" data-goto="6">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="8" aria-disabled="true" aria-describedby="continue-why">Continue</button>
       </div>
       <p class="ds-hint" id="continue-why">Correct the errors and reprocess to continue.</p>
       </form>
@@ -755,29 +1272,208 @@ Transcript written on main.log.</pre>
     </div>
   </main>
 </template>
-<template data-view="confirm" data-slot="steps">
+<template data-view="8" data-slot="steps">
 <nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
   <ol role="list">
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=1-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=2-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=3-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=4-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=5-uploaded"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=6"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=7"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">8</span><span class="ds-step-label" data-label="Metadata">Metadata</span></a></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span><span class="is-sr-only">, not available yet</span></span></li>
+  </ol>
+</nav>
+</template>
+<template data-view="8" data-slot="main">
+  <main id="main" class="ds-container">
+    <header class="ds-page-header">
+      <h1>Add or edit metadata</h1>
+    </header>
+    <div>
+      <form action="#" method="post" novalidate data-gate="Fill in the title, authors and abstract.">
+        <div class="ds-field ds-field--full">
+          <label class="ds-label" for="f-title">Title</label>
+          <input class="ds-input" id="f-title" name="title" type="text" required aria-required="true" aria-describedby="f-title-hint" value="">
+          <p class="ds-hint" id="f-title-hint">Unicode, TeX accent characters, and MathJax are supported. <a href="#">Click for detailed information.</a></p>
+        </div>
+        <div class="ds-field ds-field--full">
+          <label class="ds-label" for="f-authors">Authors</label>
+          <textarea class="ds-input" id="f-authors" name="authors" rows="4" required aria-required="true" aria-describedby="f-authors-hint"></textarea>
+          <p class="ds-hint" id="f-authors-hint">Use <code>GivenName(s) FamilyName(s)</code> or <code>I. FamilyName</code>; separate individual authors with a comma or 'and'. <a href="#">Click for detailed information on author name formatting.</a></p>
+        </div>
+        <div class="ds-field ds-field--full">
+          <label class="ds-label" for="f-abstract">Abstract</label>
+          <textarea class="ds-input" id="f-abstract" name="abstract" rows="9" required aria-required="true" aria-describedby="f-abstract-hint"></textarea>
+          <p class="ds-hint" id="f-abstract-hint">Limit of 2000 characters. Unicode, TeX accent characters, and MathJax are supported. <a href="#">Click for detailed information.</a></p>
+        </div>
+        <div class="ds-field ds-field--full">
+          <label class="ds-label" for="f-comments">Comments<span class="label-optional">(optional)</span></label>
+          <input class="ds-input" id="f-comments" name="comments" type="text" aria-describedby="f-comments-hint" value="">
+          <p class="ds-hint" id="f-comments-hint">Supplemental information such as number of pages or figures, conference information. Unicode, TeX accent characters, and MathJax are supported. <a href="#">Click for detailed information.</a></p>
+        </div>
+        <div class="ds-field ds-field--full">
+          <label class="ds-label" for="f-doi">DOI<span class="label-optional">(optional)</span></label>
+          <input class="ds-input" id="f-doi" name="doi" type="text" aria-describedby="f-doi-hint" value="">
+          <p class="ds-hint" id="f-doi-hint">Full DOI of the version of record. This field is <strong>only</strong> for a DOI. Separate multiple DOIs with a space. <a href="#">Click for a detailed help page.</a></p>
+        </div>
+        <div class="ds-field ds-field--full">
+          <label class="ds-label" for="f-journal">Journal reference<span class="label-optional">(optional)</span></label>
+          <input class="ds-input" id="f-journal" name="journal" type="text" aria-describedby="f-journal-hint" value="">
+          <p class="ds-hint" id="f-journal-hint">See <a href="#">the arXiv help pages</a> for details.</p>
+        </div>
+        <div class="ds-field ds-field--full">
+          <label class="ds-label" for="f-report">Report number<span class="label-optional">(optional)</span></label>
+          <input class="ds-input" id="f-report" name="report" type="text" aria-describedby="f-report-hint" value="">
+          <p class="ds-hint" id="f-report-hint">See <a href="#">the arXiv help pages</a> for details. This field is <strong>only</strong> for an institution-supplied number.</p>
+        </div>
+        <div class="ds-field ds-field--full">
+          <label class="ds-label" for="f-acm">ACM classification<span class="label-optional">(optional)</span></label>
+          <input class="ds-input" id="f-acm" name="acm" type="text" aria-describedby="f-acm-hint" value="">
+          <p class="ds-hint" id="f-acm-hint">Example: F.2.2; I.2.7. For classifications in CS only. <a href="#">Click for a detailed help page.</a></p>
+        </div>
+        <div class="ds-field ds-field--full">
+          <label class="ds-label" for="f-msc">MSC classification<span class="label-optional">(optional)</span></label>
+          <input class="ds-input" id="f-msc" name="msc" type="text" aria-describedby="f-msc-hint" value="">
+          <p class="ds-hint" id="f-msc-hint">Example: 14J60 (Primary), 14F05, 14J26 (Secondary). For classifications in math only. <a href="#">Click for a detailed help page.</a></p>
+        </div>
+        <hr class="mock-actions-rule">
+      <div class="ds-btn-group ds-btn-group--split">
+        <button class="ds-btn" type="submit" name="action" value="previous" data-goto="7">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="9" aria-disabled="true" aria-describedby="continue-why">Continue</button>
+      </div>
+      <p class="ds-hint" id="continue-why">Fill in the title, authors and abstract.</p>
+      </form>
+      <aside class="ds-sidebar" aria-labelledby="help-h">
+        <div>
+          <h2 id="help-h">Editing metadata after submitting</h2>
+          <p>Once your submission has been announced, amendments to the <em>core metadata</em> may only be made through <a href="#">replacement</a> or <a href="#">withdrawal</a>.</p>
+          <p>Non-core metadata <a href="#">can be edited at any time</a> after announcement and without a new revision:</p>
+          <ul>
+            <li>Journal reference</li>
+            <li>DOI</li>
+            <li>MSC or ACM classification</li>
+            <li>Report number</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+</template>
+<template data-view="8-ready" data-slot="steps">
+<nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
+  <ol role="list">
+    <li><a href="?view=1-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=2-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=3-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=4-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=5-uploaded"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=6"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=7"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">8</span><span class="ds-step-label" data-label="Metadata">Metadata</span></a></li>
+    <li><span><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span><span class="is-sr-only">, not available yet</span></span></li>
+  </ol>
+</nav>
+</template>
+<template data-view="8-ready" data-slot="main">
+  <main id="main" class="ds-container">
+    <header class="ds-page-header">
+      <h1>Add or edit metadata</h1>
+    </header>
+    <div>
+      <form action="#" method="post" novalidate data-gate="Fill in the title, authors and abstract.">
+        <div class="ds-field ds-field--full">
+          <label class="ds-label" for="f-title">Title</label>
+          <input class="ds-input" id="f-title" name="title" type="text" required aria-required="true" aria-describedby="f-title-hint" value="A placeholder title for this submission">
+          <p class="ds-hint" id="f-title-hint">Unicode, TeX accent characters, and MathJax are supported. <a href="#">Click for detailed information.</a></p>
+        </div>
+        <div class="ds-field ds-field--full">
+          <label class="ds-label" for="f-authors">Authors</label>
+          <textarea class="ds-input" id="f-authors" name="authors" rows="4" required aria-required="true" aria-describedby="f-authors-hint">Maren Aaltonen, Olumide Adebayo, Lena Fischer</textarea>
+          <p class="ds-hint" id="f-authors-hint">Use <code>GivenName(s) FamilyName(s)</code> or <code>I. FamilyName</code>; separate individual authors with a comma or 'and'. <a href="#">Click for detailed information on author name formatting.</a></p>
+        </div>
+        <div class="ds-field ds-field--full">
+          <label class="ds-label" for="f-abstract">Abstract</label>
+          <textarea class="ds-input" id="f-abstract" name="abstract" rows="9" required aria-required="true" aria-describedby="f-abstract-hint">We study the convergence behaviour of stochastic gradient methods on non-convex objectives arising in deep network training. Existing analyses typically assume bounded gradient noise, an assumption that is violated in practice by the heavy-tailed gradient distributions observed in transformer architectures. We relax this assumption and prove convergence under a weaker moment condition, obtaining rates that degrade gracefully as the tail index decreases.</textarea>
+          <p class="ds-hint" id="f-abstract-hint">Limit of 2000 characters. Unicode, TeX accent characters, and MathJax are supported. <a href="#">Click for detailed information.</a></p>
+        </div>
+        <div class="ds-field ds-field--full">
+          <label class="ds-label" for="f-comments">Comments<span class="label-optional">(optional)</span></label>
+          <input class="ds-input" id="f-comments" name="comments" type="text" aria-describedby="f-comments-hint" value="12 pages, 4 figures">
+          <p class="ds-hint" id="f-comments-hint">Supplemental information such as number of pages or figures, conference information. Unicode, TeX accent characters, and MathJax are supported. <a href="#">Click for detailed information.</a></p>
+        </div>
+        <div class="ds-field ds-field--full">
+          <label class="ds-label" for="f-doi">DOI<span class="label-optional">(optional)</span></label>
+          <input class="ds-input" id="f-doi" name="doi" type="text" aria-describedby="f-doi-hint" value="">
+          <p class="ds-hint" id="f-doi-hint">Full DOI of the version of record. This field is <strong>only</strong> for a DOI. Separate multiple DOIs with a space. <a href="#">Click for a detailed help page.</a></p>
+        </div>
+        <div class="ds-field ds-field--full">
+          <label class="ds-label" for="f-journal">Journal reference<span class="label-optional">(optional)</span></label>
+          <input class="ds-input" id="f-journal" name="journal" type="text" aria-describedby="f-journal-hint" value="">
+          <p class="ds-hint" id="f-journal-hint">See <a href="#">the arXiv help pages</a> for details.</p>
+        </div>
+        <div class="ds-field ds-field--full">
+          <label class="ds-label" for="f-report">Report number<span class="label-optional">(optional)</span></label>
+          <input class="ds-input" id="f-report" name="report" type="text" aria-describedby="f-report-hint" value="">
+          <p class="ds-hint" id="f-report-hint">See <a href="#">the arXiv help pages</a> for details. This field is <strong>only</strong> for an institution-supplied number.</p>
+        </div>
+        <div class="ds-field ds-field--full">
+          <label class="ds-label" for="f-acm">ACM classification<span class="label-optional">(optional)</span></label>
+          <input class="ds-input" id="f-acm" name="acm" type="text" aria-describedby="f-acm-hint" value="">
+          <p class="ds-hint" id="f-acm-hint">Example: F.2.2; I.2.7. For classifications in CS only. <a href="#">Click for a detailed help page.</a></p>
+        </div>
+        <div class="ds-field ds-field--full">
+          <label class="ds-label" for="f-msc">MSC classification<span class="label-optional">(optional)</span></label>
+          <input class="ds-input" id="f-msc" name="msc" type="text" aria-describedby="f-msc-hint" value="">
+          <p class="ds-hint" id="f-msc-hint">Example: 14J60 (Primary), 14F05, 14J26 (Secondary). For classifications in math only. <a href="#">Click for a detailed help page.</a></p>
+        </div>
+        <hr class="mock-actions-rule">
+      <div class="ds-btn-group ds-btn-group--split">
+        <button class="ds-btn" type="submit" name="action" value="previous" data-goto="7">Go Back</button>
+        <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="9">Continue</button>
+      </div>
+      </form>
+      <aside class="ds-sidebar" aria-labelledby="help-h">
+        <div>
+          <h2 id="help-h">Editing metadata after submitting</h2>
+          <p>Once your submission has been announced, amendments to the <em>core metadata</em> may only be made through <a href="#">replacement</a> or <a href="#">withdrawal</a>.</p>
+          <p>Non-core metadata <a href="#">can be edited at any time</a> after announcement and without a new revision:</p>
+          <ul>
+            <li>Journal reference</li>
+            <li>DOI</li>
+            <li>MSC or ACM classification</li>
+            <li>Report number</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+</template>
+<template data-view="9" data-slot="steps">
+<nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
+  <ol role="list">
+    <li><a href="?view=1-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=2-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=3-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=4-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=5-uploaded"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=6"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=7"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=8-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, completed</span></a></li>
     <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span></a></li>
   </ol>
 </nav>
 </template>
-<template data-view="confirm" data-slot="main">
+<template data-view="9" data-slot="main">
   <main id="main" class="ds-container">
     <header class="ds-page-header">
       <h1>Confirm and submit</h1>
     </header>
     <div>
       <div>
-        <p>Review your submission and make any edits before submitting to arXiv. To make a change, go back to <a href="#">License</a>, <a href="#">Upload Files</a> or <a href="#">Metadata</a>. Making edits after submitting will remove your paper from the announcement queue and a new timestamp will be assigned after resubmitting.</p>
+        <p>Review your submission and make any edits before submitting to arXiv. To make a change, go back to <a href="?view=3-ready">License</a>, <a href="?view=5-uploaded">Upload Files</a> or <a href="?view=8-ready">Metadata</a>. Making edits after submitting will remove your paper from the announcement queue and a new timestamp will be assigned after resubmitting.</p>
         <h2>Your submission</h2>
         <div class="ds-card">
         <div class="ds-paper">
@@ -800,7 +1496,7 @@ Transcript written on main.log.</pre>
           <label class="ds-check"><input type="checkbox" name="confirm" required aria-required="true"><span>By checking this box, I confirm that I have reviewed my submission as it will appear on arXiv.</span></label>
           <hr class="mock-actions-rule">
       <div class="ds-btn-group ds-btn-group--split">
-        <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
+        <button class="ds-btn" type="submit" name="action" value="previous" data-goto="8-ready">Go Back</button>
         <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" aria-disabled="true" aria-describedby="continue-why">Submit</button>
       </div>
       <p class="ds-hint" id="continue-why">Preview your PDF to submit.</p>
@@ -830,29 +1526,29 @@ Transcript written on main.log.</pre>
     </div>
   </main>
 </template>
-<template data-view="confirm-ready" data-slot="steps">
+<template data-view="9-ready" data-slot="steps">
 <nav class="ds-subnav ds-subnav--steps" id="steps" aria-label="Submission steps">
   <ol role="list">
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, completed</span></a></li>
-    <li><a href="#"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=1-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Verify User">Verify User</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=2-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Agreement">Agreement</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=3-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="License">License</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=4-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Category">Category</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=5-uploaded"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Upload Files">Upload Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=6"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Review Files">Review Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=7"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Process Files">Process Files</span><span class="is-sr-only">, completed</span></a></li>
+    <li><a href="?view=8-ready"><span class="ds-step-number" aria-hidden="true"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ds-step-label" data-label="Metadata">Metadata</span><span class="is-sr-only">, completed</span></a></li>
     <li><a href="#" aria-current="step"><span class="ds-step-number" aria-hidden="true">9</span><span class="ds-step-label" data-label="Confirm">Confirm</span></a></li>
   </ol>
 </nav>
 </template>
-<template data-view="confirm-ready" data-slot="main">
+<template data-view="9-ready" data-slot="main">
   <main id="main" class="ds-container">
     <header class="ds-page-header">
       <h1>Confirm and submit</h1>
     </header>
     <div>
       <div>
-        <p>Review your submission and make any edits before submitting to arXiv. To make a change, go back to <a href="#">License</a>, <a href="#">Upload Files</a> or <a href="#">Metadata</a>. Making edits after submitting will remove your paper from the announcement queue and a new timestamp will be assigned after resubmitting.</p>
+        <p>Review your submission and make any edits before submitting to arXiv. To make a change, go back to <a href="?view=3-ready">License</a>, <a href="?view=5-uploaded">Upload Files</a> or <a href="?view=8-ready">Metadata</a>. Making edits after submitting will remove your paper from the announcement queue and a new timestamp will be assigned after resubmitting.</p>
         <h2>Your submission</h2>
         <div class="ds-card">
         <div class="ds-paper">
@@ -875,7 +1571,7 @@ Transcript written on main.log.</pre>
           <label class="ds-check"><input type="checkbox" name="confirm" required aria-required="true" checked><span>By checking this box, I confirm that I have reviewed my submission as it will appear on arXiv.</span></label>
           <hr class="mock-actions-rule">
       <div class="ds-btn-group ds-btn-group--split">
-        <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
+        <button class="ds-btn" type="submit" name="action" value="previous" data-goto="8-ready">Go Back</button>
         <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next">Submit</button>
       </div>
         </form>
@@ -908,10 +1604,13 @@ Transcript written on main.log.</pre>
 <script>
   /* Mockup only: swap in the view named by ?view=, build the view switcher, and stop the forms. */
   (function () {
-    var VIEWS = [["", "Upload · before", 5], ["uploaded", "Upload · after", 5], ["error", "Upload · error", 5], ["review", "Review Files", 6], ["process", "Process · running", 7], ["process-done", "Process · finished", 7], ["process-error", "Process · failed", 7], ["confirm", "Confirm · before preview", 9], ["confirm-ready", "Confirm · ready", 9]];
+    var VIEWS = [["5", "Upload · before", 5], ["5-uploaded", "Upload · after", 5], ["5-error", "Upload · error", 5], ["1", "Verify · before", 1], ["1-ready", "Verify · ready", 1], ["2", "Agreement · before", 2], ["2-ready", "Agreement · ready", 2], ["3", "License · before", 3], ["3-ready", "License · ready", 3], ["4", "Category · before", 4], ["4-ready", "Category · ready", 4], ["6", "Review Files", 6], ["7-running", "Process · running", 7], ["7", "Process · finished", 7], ["7-error", "Process · failed", 7], ["8", "Metadata · before", 8], ["8-ready", "Metadata · ready", 8], ["9", "Confirm · before preview", 9], ["9-ready", "Confirm · ready", 9]];
     var names = VIEWS.map(function (v) { return v[0]; });
-    var view = new URLSearchParams(location.search).get('view') || '';
-    if (names.indexOf(view) < 0) view = '';
+    /* The names the views had before they were numbered, so that links already shared still work. */
+    var OLD = { 'uploaded': '5-uploaded', 'error': '5-error', 'review': '6', 'process': '7-running', 'process-done': '7', 'process-error': '7-error', 'confirm': '9', 'confirm-ready': '9-ready' };
+    var view = new URLSearchParams(location.search).get('view') || '5';
+    if (OLD[view]) view = OLD[view];
+    if (names.indexOf(view) < 0) view = '5';   /* Upload Files, before upload, is the page as written and has no template */
     ['steps', 'main'].forEach(function (slot) {
       var t = document.querySelector('template[data-view="' + view + '"][data-slot="' + slot + '"]');
       if (t) document.getElementById(slot).replaceWith(t.content.cloneNode(true));
@@ -926,10 +1625,13 @@ Transcript written on main.log.</pre>
     VIEWS = VIEWS.filter(function (v) { return v[2] === step; });
     names = VIEWS.map(function (v) { return v[0]; });
     var bar = document.getElementById('mock-bar');
-    if (VIEWS.length < 2) bar.remove();
+    var picker = document.getElementById('mock-step');
+    picker.selectedIndex = step - 1;
+    picker.addEventListener('change', function () { location.href = '?view=' + picker.value; });
+    if (VIEWS.length < 2) bar.querySelector('span').remove();
     else VIEWS.forEach(function (v) {
       var a = document.createElement('a');
-      a.href = v[0] ? '?view=' + v[0] : location.pathname;
+      a.href = '?view=' + v[0];
       a.textContent = v[1];
       if (v[0] === view) a.setAttribute('aria-current', 'page');
       bar.append(a);
@@ -938,9 +1640,97 @@ Transcript written on main.log.</pre>
       if (names.length < 2 || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
       if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
       var next = names[(names.indexOf(view) + (e.key === 'ArrowRight' ? 1 : -1) + names.length) % names.length];
-      location.href = next ? '?view=' + next : location.pathname;
+      location.href = '?view=' + next;
     });
     document.addEventListener('submit', function (e) { e.preventDefault(); });
+
+    /* Mockup only: a control marked aria-disabled does nothing when pressed, a checkbox included. */
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('[aria-disabled="true"]')) e.preventDefault();
+    }, true);
+
+    /* Mockup only: Go Back, Continue and Upload lead to the view named in data-goto. */
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-goto]');
+      if (!btn || btn.getAttribute('aria-disabled') === 'true') return;
+      e.preventDefault();
+      location.href = '?view=' + btn.dataset.goto;
+    });
+
+    /* Mockup only: on a step with required answers, the way forward waits until they are given.
+       The form's data-gate holds the reason shown under it meanwhile. */
+    Array.prototype.forEach.call(document.querySelectorAll('form[data-gate]'), function (form) {
+      var go = form.querySelector('.ds-btn-primary');
+      var sync = function () {
+        var why = document.getElementById('continue-why');
+        if (form.checkValidity()) {
+          go.removeAttribute('aria-disabled');
+          go.removeAttribute('aria-describedby');
+          if (why) why.remove();
+          return;
+        }
+        if (!why) {
+          why = document.createElement('p');
+          why.className = 'ds-hint';
+          why.id = 'continue-why';
+          go.closest('.ds-btn-group').after(why);
+        }
+        why.textContent = form.getAttribute('data-gate');
+        go.setAttribute('aria-disabled', 'true');
+        go.setAttribute('aria-describedby', 'continue-why');
+      };
+      form.addEventListener('input', sync);
+      form.addEventListener('change', sync);
+      sync();
+    });
+
+    /* Mockup only: the agreement's checkbox is unavailable until the end of the agreement has been
+       in view. */
+    var agreement = document.querySelector('[data-agreement]');
+    var agree = document.querySelector('[data-agree]');
+    if (agreement && agree.getAttribute('aria-disabled') === 'true') {
+      var unlock = function () {
+        if (agreement.scrollTop + agreement.clientHeight < agreement.scrollHeight - 4) return;
+        agree.removeAttribute('aria-disabled');
+        agree.removeAttribute('aria-describedby');
+        document.getElementById('agree-hint').remove();
+        agreement.removeEventListener('scroll', unlock);
+      };
+      agreement.addEventListener('scroll', unlock);
+      unlock();
+    }
+
+    /* Mockup only: Category's cross-list. Choosing a category adds its tag; a tag's button removes
+       it and puts focus back on the control. */
+    var cross = document.getElementById('f-cross');
+    if (cross) {
+      var chosen = document.getElementById('cross-chosen');
+      cross.addEventListener('change', function () {
+        if (!cross.value) return;
+        var name = cross.options[cross.selectedIndex].text;
+        var li = document.createElement('li');
+        var tag = document.createElement('span');
+        tag.className = 'ds-tag ds-tag--keep-case';
+        tag.append(name + ' ');
+        var btn = document.createElement('button');
+        btn.className = 'ds-tag-remove';
+        btn.type = 'button';
+        btn.innerHTML = '<span aria-hidden="true">✕</span><span class="is-sr-only"></span>';
+        btn.lastChild.textContent = 'Remove ' + name;
+        tag.append(btn);
+        li.append(tag);
+        chosen.append(li);
+        chosen.hidden = false;
+        cross.value = '';
+      });
+      chosen.addEventListener('click', function (e) {
+        var btn = e.target.closest('.ds-tag-remove');
+        if (!btn) return;
+        btn.closest('li').remove();
+        chosen.hidden = !chosen.children.length;
+        cross.focus();
+      });
+    }
 
     /* Mockup only: Move up, Move down and Remove in the list of top-level files. A row that moves
        keeps focus on the button that was pressed; after a row is removed, focus goes to Remove on
