@@ -62,6 +62,9 @@ Open items only. Finished items are removed.
 
 - **Is a closed accordion "visible"?** The Accessibility accordion in the paper sidebar stays closed for now.
 - **One general set of accessibility rules** in the design system, informed by the HTML papers work, with paper-specific decisions living with the renderer. The paper-page decisions are in `accessibility-priorities.md`, beside this file.
+- **Screen reader test of a checkbox that unlocks when a scrolling box reaches its end**, such as Submit's agreement. A screen reader can read the whole text without scrolling the box, so the checkbox may never unlock. Check too that the End key in the focused box unlocks it.
+- **Screen reader test of two new design system patterns**, the scrolling box and the reorderable list (design system pull request 11). For the scrolling box: that it is announced as a region with its name, and that its text can be read and scrolled from the keyboard. For the reorderable list: that Move up, Move down and Remove say which item they act on, that a move is announced, and that focus stays where the pattern says.
+- **Screen reader test of two more design system patterns**, a group of options with a message and the spinner for work in progress (design system pull request 12). For the group: that its error, warning or information is read with the group's name when focus enters the group. For the spinner: that the text beside it is announced when the work starts and again when it ends.
 
 ## Later, against real content
 

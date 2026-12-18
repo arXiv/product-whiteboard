@@ -104,11 +104,11 @@
 .ds-scroll-box pre { margin: 0; padding: 0; background: none; color: inherit; font-size: inherit; white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
 .ds-card:has(> .ds-card-bar) > .ds-scroll-box { margin: 0; border: 0; border-radius: 0; }
 
-/* MOCKUP ONLY, a candidate for design-system.css. A message for work in progress: the icon turns.
-   With reduced motion it stays still, and the words carry the meaning. */
-.mock-spinner { animation: mock-spin 1.2s steps(8) infinite; }
-@keyframes mock-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .mock-spinner { animation: none; } }
+/* PROPOSED for design-system.css (a local copy until the design system publishes it). A spinner
+   for work in progress: three quarters of a ring, turning once a second. The words beside it say
+   what is happening. With reduced motion the design system's own rule stops it. */
+.ds-spinner { animation: ds-spin 1s linear infinite; }
+@keyframes ds-spin { to { transform: rotate(360deg); } }
 
 /* MOCKUP ONLY. The key to the log's highlights and the highlights themselves: stand-ins for
    Submit's own, which stay in Submit's stylesheet. The colors here are the design system's status
@@ -125,6 +125,17 @@
 .mock-hl--minor { color: var(--ds-text-muted); }
 .mock-hl--positive { background: var(--ds-success-bg); color: var(--ds-success-fg); }
 .mock-hl--info, .mock-hl--help { background: var(--ds-info-bg); color: var(--ds-info-fg); }
+
+/* ── Decided in the design system's second review round, not yet published ─────────────────── */
+
+/* PROPOSED for design-system.css (local copies until the design system publishes them).
+   An unavailable button's label takes the disabled text color, as an unavailable field, checkbox
+   or link does: with the muted gray it looked ready to press. */
+.ds-btn:is(:disabled, [aria-disabled="true"]):not(.ds-btn-text),
+.ds-btn:is(:disabled, [aria-disabled="true"]):not(.ds-btn-text):is(:hover, :active) { color: var(--ds-text-disabled); }
+/* A data card's labels are 12px, a panel label's size, and its values 14px. */
+.ds-card--data dt { font-size: 0.75rem; letter-spacing: 0.04em; }
+.ds-card--data dd { font-size: 0.875rem; }
 
 /* ── Verify User ───────────────────────────────────────────────────────────────────────────── */
 
