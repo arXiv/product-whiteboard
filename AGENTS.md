@@ -47,6 +47,22 @@ Linking the design system's published site is the one exception to its rule agai
 
 A new mockup is listed in two places: a link in [`mockups/index.html`](mockups/index.html), in the menu and in the list, and an entry in [`mockups/README.md`](mockups/README.md), *The mockups by context*.
 
+## Notes for the build
+
+A mockup that a developer will build from has a `README.md` beside it: the notes for the build. They let a developer, or an AI assistant, take in the mockup without reading its code. Use the sections of [`mockups/public/submission-actions/README.md`](mockups/public/submission-actions/README.md), in its order:
+
+1. **Status**, first: a current proposal, adopted in the design system, or replaced, and by what.
+2. **What this mockup changes**: the short list of decisions it shows.
+3. **Views**: each URL parameter and what it shows.
+4. **What to build each part from**: the design system page for each part.
+5. **CSS in the mockup's stylesheet**: every rule under one of three labels, with the same labels in the stylesheet's comments.
+   - *Mockup only*: part of the mockup's own workings. Not for the build.
+   - *Not in the design system*: a layout the design system does not provide.
+   - *Copy of a design system rule*: there only until the design system publishes the rule.
+6. **Not real**: placeholder text, made-up data, and scripts that stand in for a server.
+
+The notes are the one place for these facts. The comment at the top of the page and the entry in `mockups/README.md` point to the notes and do not repeat them. When the design system publishes a rule that a mockup copied, remove the copy and update the notes.
+
 ## Before you commit
 
 1. Open each changed page in a browser (a `file://` address works, with no server) and try what changed, at a laptop width and a phone width.
