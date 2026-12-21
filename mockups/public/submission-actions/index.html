@@ -1,75 +1,8 @@
 <!doctype html>
 <!-- Mockup: Submit's nine steps, with each step's actions in the same place on every screen width.
-     One page; each view is a URL parameter, and ?view=1 to ?view=9 are the nine steps. With no
-     parameter the page shows Upload Files, as it is written. The steps are joined up: Go Back and Continue lead to
-     the step before and after, and a completed step in the steps bar is a link to its page. A step
-     that is not available yet is not a link, as in Submit.
-       ?view=1              Verify User. The account's details in a data card (cards.html, "Data
-                            cards"), read-only; the confirmation under it. Continue waits for it
-       ?view=2              Agreement. The agreement in a scrolling box, monospace, with a link to
-                            its full text (layouts.html, "Scrolling box", proposed for the design
-                            system). The checkbox is unavailable until the end of the agreement has
-                            been in view, with the reason under it (forms.html, "Validation")
-       ?view=3              License. One question in three groups of options, each a fieldset with
-                            its legend, and each option's own hint under it (forms.html, "Fields").
-                            The sidebar's two buttons are links: they lead to other pages
-       ?view=4              Category. The primary category, and the cross-list categories as
-                            removable tags (tags.html) over the control that adds one. Submit's own
-                            search box stands here as a plain select
-       ?view=8              Metadata. Nine fields in one column; the optional ones say so in their
-                            labels (forms.html, "Fields")
-       Each of these five has a second view, such as ?view=1-ready, with its answers given and
-       Continue available.
-       ?view=5         Upload Files, before upload: the file field and Upload joined on one row, as
-                       in a search form (forms.html, "Compact form"); the option under the row.
-                       Upload is a secondary button: Continue is the page's only primary one, and
-                       waits
-       ?view=5-uploaded  after upload: the files are listed and Continue is available
-       ?view=5-error   after upload, when a further upload failed: an alert below the page heading
-                       and the message under the field's row (forms.html, "Validation")
-       ?view=6              Review Files, after a scan that marked unused files and reported a
-                            missing one. Each group of controls keeps its own actions inside the
-                            group: Move up, Move down and Remove at the end of each top-level
-                            file's row, and Add top-level file under the list; the count of files
-                            marked for deletion, Keep all and Download package in the bar of the
-                            card that holds the table (tables.html, "Bulk actions"). The page's
-                            actions are the only full-size buttons, below the rule
-       ?view=7-running      Process Files, while processing runs. A short message reports the
-                            result, straight after the page heading (alerts.html, "Placement").
-                            Its words arrive in a container that is in the page from the start:
-                            role="status" while processing runs and when it succeeds, role="alert"
-                            when it fails. View PDF and View HTML are one group under the message,
-                            in place in every state; one that cannot act yet is unavailable, with
-                            the reason under the row
-       ?view=7              processing succeeded. The compiler summary is one card, introduced by
-                            the sentence above it: its bar names the summary and holds what acts on
-                            it, the link to the raw log and Reprocess; the key to the highlights
-                            is a panel at the top of the scrolling box and scrolls with the log
-                            (layouts.html, "Scrolling box", proposed for the design system)
-       ?view=7-error        processing failed: Continue waits, with the reason under it
-       ?view=9              Confirm, before the PDF has been previewed. The page heading is above
-                            the two columns, as on every step, and the main column and the sidebar
-                            start level under it. The main column has four groups, set apart by
-                            headings and space (organize-content.html: typography and proximity
-                            first; spacing.html: the proximity rule). What to do
-                            here, with links back to the steps that edit the submission; "Your
-                            submission", the paper in a plain card (cards.html, "Basic cards"), as
-                            the design system shows a paper in a list (papers.html, "A paper in a
-                            list": title, date, authors, abstract, details), with the subjects
-                            written out and the title one level below the section's heading;
-                            "Before you submit", with Preview PDF, View HTML and the
-                            confirmation; the page's actions, under the rule. Submit waits, with
-                            the reason under it; no message at the top of the page says so before
-                            the submitter has done anything. In this view Preview PDF and the
-                            checkbox work: Submit becomes available once the PDF has been opened
-                            and the box is checked
-       ?view=9-ready        the PDF has been previewed and the box is checked: Submit is available
-     The page's actions, Go Back and Continue, close the main column on every step (forms.html: the
-     action bar; buttons.html: .ds-btn-group--split), so a phone shows them in reading order, after
-     the form. An action in the middle of a step, such as Upload, sits with the fields it sends.
-     Only the way forward, Continue or Submit, is a primary button. The sidebar holds help only,
-     and wraps below the form on a narrow screen.
-     actions.css holds what the design system does not provide yet.
+     One page; each view is a URL parameter, and ?view=1 to ?view=9 are the nine steps.
+     README.md, beside this page, has the notes for the build: what the mockup changes, its views,
+     what to build each part from in the design system, and which CSS is for the mockup only.
      Public page. Every file name and the paper are made up; the authors are from mockups/NAMES.md. The person on Verify User is from mockups/NAMES.md too, with the
      institution and email address that file allows. The agreement's text is a placeholder. -->
 <html lang="en">
@@ -82,6 +15,7 @@
   <link rel="stylesheet" href="actions.css">
   <script src="https://arxiv.github.io/design-system/docs/theme.js"></script>
   <script src="https://arxiv.github.io/design-system/templates/assets/chrome/header.js" defer></script>
+  <script src="https://arxiv.github.io/design-system/docs/reorder-list.js" defer></script>
 </head>
 <body class="ds-page">
   <a class="ds-skip-link" href="#main">Skip to main content</a>
@@ -141,7 +75,7 @@
         <h2>Files in this submission</h2>
         <p>No files have been uploaded yet.</p>
         <form action="#" method="post">
-        <hr class="mock-actions-rule">
+        <hr>
       <div class="ds-btn-group ds-btn-group--split">
         <button class="ds-btn" type="submit" name="action" value="previous" data-goto="4-ready">Go Back</button>
         <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="6" aria-disabled="true" aria-describedby="continue-why">Continue</button>
@@ -257,7 +191,7 @@
           <button class="ds-btn ds-btn-text ds-btn-destructive" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>Remove all</button>
         </div>
         <form action="#" method="post">
-        <hr class="mock-actions-rule">
+        <hr>
       <div class="ds-btn-group ds-btn-group--split">
         <button class="ds-btn" type="submit" name="action" value="previous" data-goto="4-ready">Go Back</button>
         <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="6">Continue</button>
@@ -354,7 +288,7 @@
           <button class="ds-btn ds-btn-text ds-btn-destructive" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>Remove all</button>
         </div>
         <form action="#" method="post">
-        <hr class="mock-actions-rule">
+        <hr>
       <div class="ds-btn-group ds-btn-group--split">
         <button class="ds-btn" type="submit" name="action" value="previous" data-goto="4-ready">Go Back</button>
         <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="6">Continue</button>
@@ -425,7 +359,7 @@
           </dl>
         </section>
         <label class="ds-check"><input type="checkbox" name="verified" required><span>I confirm that my contact information is correct</span></label>
-        <hr class="mock-actions-rule">
+        <hr>
       <div class="ds-btn-group ds-btn-group--split">
         <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
         <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="2" aria-disabled="true" aria-describedby="continue-why">Continue</button>
@@ -475,7 +409,7 @@
           </dl>
         </section>
         <label class="ds-check"><input type="checkbox" name="verified" required checked><span>I confirm that my contact information is correct</span></label>
-        <hr class="mock-actions-rule">
+        <hr>
       <div class="ds-btn-group ds-btn-group--split">
         <button class="ds-btn" type="submit" name="action" value="previous">Go Back</button>
         <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="2">Continue</button>
@@ -537,7 +471,7 @@
         <p>By submitting to arXiv I acknowledge I have read and agree to the Submission Agreement. To achieve arXiv's mission of research and archiving in the public interest, I further understand and agree that, if accepted by arXiv.org, my Work will be permanently preserved online and can be viewed or downloaded by anyone.</p>
         <label class="ds-check"><input type="checkbox" name="agree" data-agree required aria-disabled="true" aria-describedby="agree-hint"><span>By checking this box, I agree to the policies listed on this page.</span></label>
         <p class="ds-hint" id="agree-hint">Scroll to the end of the agreement above to accept it.</p>
-        <hr class="mock-actions-rule">
+        <hr>
       <div class="ds-btn-group ds-btn-group--split">
         <button class="ds-btn" type="submit" name="action" value="previous" data-goto="1-ready">Go Back</button>
         <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="3" aria-disabled="true" aria-describedby="continue-why">Continue</button>
@@ -599,7 +533,7 @@
         </div>
         <p>By submitting to arXiv I acknowledge I have read and agree to the Submission Agreement. To achieve arXiv's mission of research and archiving in the public interest, I further understand and agree that, if accepted by arXiv.org, my Work will be permanently preserved online and can be viewed or downloaded by anyone.</p>
         <label class="ds-check"><input type="checkbox" name="agree" data-agree required checked><span>By checking this box, I agree to the policies listed on this page.</span></label>
-        <hr class="mock-actions-rule">
+        <hr>
       <div class="ds-btn-group ds-btn-group--split">
         <button class="ds-btn" type="submit" name="action" value="previous" data-goto="1-ready">Go Back</button>
         <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="3">Continue</button>
@@ -668,7 +602,7 @@
           <legend class="ds-label">No additional license</legend>
           <label class="ds-check"><input type="radio" name="license" value="none" required><span>I do not wish to add any of these licenses.</span></label>
         </fieldset>
-        <hr class="mock-actions-rule">
+        <hr>
       <div class="ds-btn-group ds-btn-group--split">
         <button class="ds-btn" type="submit" name="action" value="previous" data-goto="2-ready">Go Back</button>
         <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="4" aria-disabled="true" aria-describedby="continue-why">Continue</button>
@@ -741,7 +675,7 @@
           <legend class="ds-label">No additional license</legend>
           <label class="ds-check"><input type="radio" name="license" value="none" required><span>I do not wish to add any of these licenses.</span></label>
         </fieldset>
-        <hr class="mock-actions-rule">
+        <hr>
       <div class="ds-btn-group ds-btn-group--split">
         <button class="ds-btn" type="submit" name="action" value="previous" data-goto="2-ready">Go Back</button>
         <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="4">Continue</button>
@@ -808,7 +742,7 @@
           </select>
           <p class="ds-hint" id="f-cross-hint">Optional cross listings can be used to suggest overlapping interest for the submission. Note that readers consider excessive or inappropriate cross-listing to be bad etiquette. <a href="#">Learn more about cross-listing</a>.</p>
         </div>
-        <hr class="mock-actions-rule">
+        <hr>
       <div class="ds-btn-group ds-btn-group--split">
         <button class="ds-btn" type="submit" name="action" value="previous" data-goto="3-ready">Go Back</button>
         <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="5" aria-disabled="true" aria-describedby="continue-why">Continue</button>
@@ -874,7 +808,7 @@
           </select>
           <p class="ds-hint" id="f-cross-hint">Optional cross listings can be used to suggest overlapping interest for the submission. Note that readers consider excessive or inappropriate cross-listing to be bad etiquette. <a href="#">Learn more about cross-listing</a>.</p>
         </div>
-        <hr class="mock-actions-rule">
+        <hr>
       <div class="ds-btn-group ds-btn-group--split">
         <button class="ds-btn" type="submit" name="action" value="previous" data-goto="3-ready">Go Back</button>
         <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="5">Continue</button>
@@ -932,31 +866,39 @@
         <fieldset class="ds-field ds-field--full" aria-describedby="f-top-hint">
           <legend class="ds-label">Top-level TeX files</legend>
           <p class="ds-hint" id="f-top-hint">Our automated scan pre-selects the top-level TeX files. You can change, add, remove, or reorder them; multiple files are compiled in the order listed.</p>
-          <ol class="mock-toplevel" role="list">
+          <ol class="ds-reorder-list" id="f-top-list" role="list">
+            <template>
+              <li>
+                <label class="is-sr-only" for="f-top-new">Top-level file <span data-position></span></label>
+                <select class="ds-input" id="f-top-new" name="top-level"><option value="">Choose a file</option><option>main.tex</option><option>appendix.tex</option><option>supplement.tex</option><option>old_draft.tex</option></select>
+                <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="move-up" data-move="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg><span class="is-sr-only">Move <span data-item></span> up</span></button>
+                <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="move-down" data-move="down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg><span class="is-sr-only">Move <span data-item></span> down</span></button>
+                <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="remove" data-remove><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span class="is-sr-only">Remove <span data-item></span> from the top-level files</span></button>
+              </li>
+            </template>
             <li>
-              <label class="is-sr-only" for="f-top-1">Top-level file 1</label>
-              <select class="ds-input" id="f-top-1"><option selected>main.tex</option><option>appendix.tex</option><option>supplement.tex</option><option>old_draft.tex</option></select>
-              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="move-up" value="1" data-move="up" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg><span class="is-sr-only">Move main.tex up</span></button>
-              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="move-down" value="1" data-move="down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg><span class="is-sr-only">Move main.tex down</span></button>
-              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="remove" value="1" data-remove><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span class="is-sr-only">Remove main.tex from the top-level files</span></button>
+              <label class="is-sr-only" for="f-top-1">Top-level file <span data-position>1</span></label>
+              <select class="ds-input" id="f-top-1" name="top-level"><option selected>main.tex</option><option>appendix.tex</option><option>supplement.tex</option><option>old_draft.tex</option></select>
+              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="move-up" value="1" data-move="up" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg><span class="is-sr-only">Move <span data-item>main.tex</span> up</span></button>
+              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="move-down" value="1" data-move="down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg><span class="is-sr-only">Move <span data-item>main.tex</span> down</span></button>
+              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="remove" value="1" data-remove><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span class="is-sr-only">Remove <span data-item>main.tex</span> from the top-level files</span></button>
             </li>
             <li>
-              <label class="is-sr-only" for="f-top-2">Top-level file 2</label>
-              <select class="ds-input" id="f-top-2"><option>main.tex</option><option selected>appendix.tex</option><option>supplement.tex</option><option>old_draft.tex</option></select>
-              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="move-up" value="2" data-move="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg><span class="is-sr-only">Move appendix.tex up</span></button>
-              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="move-down" value="2" data-move="down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg><span class="is-sr-only">Move appendix.tex down</span></button>
-              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="remove" value="2" data-remove><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span class="is-sr-only">Remove appendix.tex from the top-level files</span></button>
+              <label class="is-sr-only" for="f-top-2">Top-level file <span data-position>2</span></label>
+              <select class="ds-input" id="f-top-2" name="top-level"><option>main.tex</option><option selected>appendix.tex</option><option>supplement.tex</option><option>old_draft.tex</option></select>
+              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="move-up" value="2" data-move="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg><span class="is-sr-only">Move <span data-item>appendix.tex</span> up</span></button>
+              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="move-down" value="2" data-move="down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg><span class="is-sr-only">Move <span data-item>appendix.tex</span> down</span></button>
+              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="remove" value="2" data-remove><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span class="is-sr-only">Remove <span data-item>appendix.tex</span> from the top-level files</span></button>
             </li>
             <li>
-              <label class="is-sr-only" for="f-top-3">Top-level file 3</label>
-              <select class="ds-input" id="f-top-3"><option>main.tex</option><option>appendix.tex</option><option selected>supplement.tex</option><option>old_draft.tex</option></select>
-              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="move-up" value="3" data-move="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg><span class="is-sr-only">Move supplement.tex up</span></button>
-              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="move-down" value="3" data-move="down" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg><span class="is-sr-only">Move supplement.tex down</span></button>
-              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="remove" value="3" data-remove><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span class="is-sr-only">Remove supplement.tex from the top-level files</span></button>
+              <label class="is-sr-only" for="f-top-3">Top-level file <span data-position>3</span></label>
+              <select class="ds-input" id="f-top-3" name="top-level"><option>main.tex</option><option>appendix.tex</option><option selected>supplement.tex</option><option>old_draft.tex</option></select>
+              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="move-up" value="3" data-move="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg><span class="is-sr-only">Move <span data-item>supplement.tex</span> up</span></button>
+              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="move-down" value="3" data-move="down" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg><span class="is-sr-only">Move <span data-item>supplement.tex</span> down</span></button>
+              <button class="ds-btn ds-btn-text ds-btn-icon" type="submit" name="remove" value="3" data-remove><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg><span class="is-sr-only">Remove <span data-item>supplement.tex</span> from the top-level files</span></button>
             </li>
           </ol>
-          <p class="is-sr-only" role="status" id="top-status"></p>
-          <button class="ds-btn ds-btn-compact" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Add top-level file</button>
+          <button class="ds-btn ds-btn-compact" type="submit" name="add" value="1" data-add aria-controls="f-top-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Add top-level file</button>
         </fieldset>
 
         <h2 id="files-h">Files</h2>
@@ -988,7 +930,7 @@
             </table>
           </div>
         </div>
-        <hr class="mock-actions-rule">
+        <hr>
       <div class="ds-btn-group ds-btn-group--split">
         <button class="ds-btn" type="submit" name="action" value="previous" data-goto="5-uploaded">Go Back</button>
         <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="7">Continue</button>
@@ -1054,7 +996,7 @@
           <button class="ds-btn" type="button" aria-disabled="true" aria-describedby="view-why">View HTML</button>
         </div>
         <p class="ds-hint" id="view-why">The PDF and HTML are ready to view when processing finishes.</p>
-        <hr class="mock-actions-rule">
+        <hr>
       <div class="ds-btn-group ds-btn-group--split">
         <button class="ds-btn" type="submit" name="action" value="previous" data-goto="6">Go Back</button>
         <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="8" aria-disabled="true" aria-describedby="continue-why">Continue</button>
@@ -1153,7 +1095,7 @@ Document Class: aastex701 2025/05/09 Version 7.0.1/AAS markup document class
 Transcript written on main.log.</pre>
           </div>
         </div>
-        <hr class="mock-actions-rule">
+        <hr>
       <div class="ds-btn-group ds-btn-group--split">
         <button class="ds-btn" type="submit" name="action" value="previous" data-goto="6">Go Back</button>
         <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="8">Continue</button>
@@ -1252,7 +1194,7 @@ Document Class: aastex701 2025/05/09 Version 7.0.1/AAS markup document class
 Transcript written on main.log.</pre>
           </div>
         </div>
-        <hr class="mock-actions-rule">
+        <hr>
       <div class="ds-btn-group ds-btn-group--split">
         <button class="ds-btn" type="submit" name="action" value="previous" data-goto="6">Go Back</button>
         <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="8" aria-disabled="true" aria-describedby="continue-why">Continue</button>
@@ -1339,7 +1281,7 @@ Transcript written on main.log.</pre>
           <input class="ds-input" id="f-msc" name="msc" type="text" aria-describedby="f-msc-hint" value="">
           <p class="ds-hint" id="f-msc-hint">Example: 14J60 (Primary), 14F05, 14J26 (Secondary). For classifications in math only. <a href="#">Click for a detailed help page.</a></p>
         </div>
-        <hr class="mock-actions-rule">
+        <hr>
       <div class="ds-btn-group ds-btn-group--split">
         <button class="ds-btn" type="submit" name="action" value="previous" data-goto="7">Go Back</button>
         <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="9" aria-disabled="true" aria-describedby="continue-why">Continue</button>
@@ -1429,7 +1371,7 @@ Transcript written on main.log.</pre>
           <input class="ds-input" id="f-msc" name="msc" type="text" aria-describedby="f-msc-hint" value="">
           <p class="ds-hint" id="f-msc-hint">Example: 14J60 (Primary), 14F05, 14J26 (Secondary). For classifications in math only. <a href="#">Click for a detailed help page.</a></p>
         </div>
-        <hr class="mock-actions-rule">
+        <hr>
       <div class="ds-btn-group ds-btn-group--split">
         <button class="ds-btn" type="submit" name="action" value="previous" data-goto="7">Go Back</button>
         <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" data-goto="9">Continue</button>
@@ -1494,7 +1436,7 @@ Transcript written on main.log.</pre>
             <a class="ds-btn" href="#" target="_blank" rel="noopener">View HTML <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="is-sr-only"> (opens in a new tab)</span></a>
           </div>
           <label class="ds-check"><input type="checkbox" name="confirm" required aria-required="true"><span>By checking this box, I confirm that I have reviewed my submission as it will appear on arXiv.</span></label>
-          <hr class="mock-actions-rule">
+          <hr>
       <div class="ds-btn-group ds-btn-group--split">
         <button class="ds-btn" type="submit" name="action" value="previous" data-goto="8-ready">Go Back</button>
         <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next" aria-disabled="true" aria-describedby="continue-why">Submit</button>
@@ -1569,7 +1511,7 @@ Transcript written on main.log.</pre>
             <a class="ds-btn" href="#" target="_blank" rel="noopener">View HTML <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="is-sr-only"> (opens in a new tab)</span></a>
           </div>
           <label class="ds-check"><input type="checkbox" name="confirm" required aria-required="true" checked><span>By checking this box, I confirm that I have reviewed my submission as it will appear on arXiv.</span></label>
-          <hr class="mock-actions-rule">
+          <hr>
       <div class="ds-btn-group ds-btn-group--split">
         <button class="ds-btn" type="submit" name="action" value="previous" data-goto="8-ready">Go Back</button>
         <button class="ds-btn ds-btn-primary" type="submit" name="action" value="next">Submit</button>
@@ -1731,51 +1673,6 @@ Transcript written on main.log.</pre>
         cross.focus();
       });
     }
-
-    /* Mockup only: Move up, Move down and Remove in the list of top-level files. A row that moves
-       keeps focus on the button that was pressed; after a row is removed, focus goes to Remove on
-       the row that took its place. A status region says what happened. */
-    function syncOrder(list) {
-      var rows = list.children;
-      Array.prototype.forEach.call(rows, function (li, i) {
-        var file = li.querySelector('select').value;
-        li.querySelector('label').textContent = 'Top-level file ' + (i + 1);
-        var up = li.querySelector('[data-move="up"]'), down = li.querySelector('[data-move="down"]');
-        up.querySelector('.is-sr-only').textContent = 'Move ' + file + ' up';
-        down.querySelector('.is-sr-only').textContent = 'Move ' + file + ' down';
-        var remove = li.querySelector('[data-remove]');
-        remove.querySelector('.is-sr-only').textContent = 'Remove ' + file + ' from the top-level files';
-        if (rows.length === 1) remove.setAttribute('aria-disabled', 'true'); else remove.removeAttribute('aria-disabled');
-        if (i === 0) up.setAttribute('aria-disabled', 'true'); else up.removeAttribute('aria-disabled');
-        if (i === rows.length - 1) down.setAttribute('aria-disabled', 'true'); else down.removeAttribute('aria-disabled');
-      });
-    }
-    document.addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-move]');
-      if (!btn || btn.getAttribute('aria-disabled') === 'true') return;
-      var li = btn.closest('li'), list = li.parentNode, up = btn.dataset.move === 'up';
-      var other = up ? li.previousElementSibling : li.nextElementSibling;
-      if (!other) return;
-      list.insertBefore(up ? li : other, up ? other : li);
-      syncOrder(list);
-      btn.focus();
-      var place = Array.prototype.indexOf.call(list.children, li) + 1;
-      document.getElementById('top-status').textContent = li.querySelector('select').value + ' moved to place ' + place + ' of ' + list.children.length;
-    });
-    document.addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-remove]');
-      if (!btn || btn.getAttribute('aria-disabled') === 'true') return;
-      var li = btn.closest('li'), list = li.parentNode, file = li.querySelector('select').value;
-      var next = li.nextElementSibling || li.previousElementSibling;
-      li.remove();
-      syncOrder(list);
-      next.querySelector('[data-remove]').focus();
-      document.getElementById('top-status').textContent = file + ' removed from the top-level files. ' + list.children.length + ' left';
-    });
-    document.addEventListener('change', function (e) {
-      var list = e.target.closest('.mock-toplevel');
-      if (list) syncOrder(list);
-    });
 
     /* Mockup only: on Confirm, Submit waits for the PDF to be opened and the box to be checked,
        and the line under it says which of the two is still to do. */
