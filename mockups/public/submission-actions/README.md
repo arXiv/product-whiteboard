@@ -68,4 +68,4 @@ The page takes everything else from the design system's stylesheet.
 ## Open questions
 
 - **The upload row.** The design system's compact form puts its button on a line of its own in a column narrower than 544px, and the main column beside a sidebar is 530px. The mockup uses its own grid to keep Upload beside the file field.
-- **Field widths.** The mockup marks each field `.ds-field--full` by hand. In the design system's `.ds-form`, a field takes the whole row by itself in a column this narrow. The mockup's forms do not use `.ds-form`; with it, the space between some groups differs by 16px.
+- **Field widths.** Every field is as wide as its column. The mockup's forms are plain `<form>` elements, so each text field and select carries the design system's `.ds-field--full`. The design system's `.ds-form` makes a field that wide by itself in a column this narrow, but its spacing is set for fields, options and the action row. With a heading, an alert, a box or a list in the form, three gaps differ from the mockup's by 16px. Build these forms as the mockup does, until the design system's `.ds-form` handles such content.
